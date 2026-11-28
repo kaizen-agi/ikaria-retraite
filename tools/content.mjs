@@ -1,304 +1,195 @@
-// Contenu FR / EN d'IKARIA. Le gabarit est dans build.mjs.
+// Contenu FR / EN d'IKARIA (Master prompt V3 : héritage apollinien). Le gabarit est dans build.mjs.
+const faqFacts = {
+  fr: [['Où', "île d'Ikaria, mer Égée, Grèce"], ['Format', 'petit groupe'], ['Dates et tarif', 'communiqués avec le programme'], ['Venir', 'informations de voyage avec le programme']],
+  en: [['Where', 'island of Ikaria, Aegean Sea, Greece'], ['Format', 'small group'], ['Dates and price', 'provided with the programme'], ['Getting there', 'travel information with the programme']]
+};
+
 export const fr = {
-  lang: 'fr', home: '', other: 'en/', otherLabel: 'EN', otherName: 'English version',
-  base: '', root: 'https://kaizen-agi.github.io/ikaria-retraite/',
+  lang: 'fr', other: 'en/', otherLabel: 'EN', base: '', root: 'https://kaizen-agi.github.io/ikaria-retraite/',
   title: 'IKARIA | Immersion en Zone Bleue | The Art of Living Longer',
-  desc: "IKARIA : une immersion en petit groupe sur l'île grecque d'Ikaria, Zone Bleue. Quatre piliers, une île, une autre façon de vivre. Recevez le programme.",
-  ogTitle: 'IKARIA | Immersion en Zone Bleue',
-  ogDesc: 'Quand la sagesse antique rencontre la science moderne de la longévité.',
-  skip: 'Aller au contenu',
-  nav: { piliers: 'Les piliers', faq: 'Questions', prog: 'Programme' },
-  hero: {
-    l1: 'Ikaria', l2: 'Zone bleue',
+  desc: "IKARIA : une immersion en petit groupe sur l'île grecque d'Ikaria, entre sagesse antique, science de la longévité et musique. Recevez le programme.",
+  ogTitle: 'IKARIA | Immersion en Zone Bleue', ogDesc: 'Quand la sagesse antique rencontre la science moderne de la longévité.',
+  skip: 'Aller au contenu', menu: 'Menu', navLabel: 'Navigation principale',
+  nav: { sub: 'Longevity retreat', links: [['experience', "L'expérience"], ['histoire', "Ikaria, l'histoire"], ['longevite', 'La longévité'], ['harmonie', "L'harmonie"], ['programme', 'Le programme'], ['accompagnateurs', 'Vos accompagnateurs']], cta: 'Réserver ma place' },
+  hero: { l1: 'Ikaria', l2: 'Zone bleue',
     sub: "Une immersion en petit groupe sur l'île grecque d'Ikaria, entre sagesse antique et science de la longévité.",
-    cta: 'Recevoir le programme',
-    alt: "Crique d'Ikaria au coucher du soleil, mer Égée, falaises sombres et vagues turquoise"
-  },
-  intro: {
-    h: 'The art of<br>living longer.',
-    cap1: "Messakti, côte nord d'Ikaria, au coucher du soleil.",
-    live: {
-      now: "À Ikaria, il est <b>{t}</b>.",
-      set: 'Coucher du soleil dans <b>{d}</b>.',
-      rise: 'Lever du soleil dans <b>{d}</b>.',
-      fallback: "À Ikaria, le soleil se couche chaque soir sur l'Égée.",
-      h: 'h', min: 'min'
-    },
-    alt: "Plage de Messakti à Ikaria au coucher du soleil, baigneurs, parasols de paille et mer Égée"
-  },
-  manifesto: {
-    h: 'Une autre façon de vivre.',
+    cta: 'Recevoir le programme', alt: "Crique d'Ikaria au coucher du soleil, mer Égée, falaises sombres et vagues turquoise" },
+  intro: { h: 'The art of<br>living longer.', cap1: "Messakti, côte nord d'Ikaria, au coucher du soleil.",
+    live: { now: "À Ikaria, il est <b>{t}</b>.", set: 'Coucher du soleil dans <b>{d}</b>.', rise: 'Lever du soleil dans <b>{d}</b>.', fallback: "À Ikaria, le soleil se couche chaque soir sur l'Égée.", h: 'h', min: 'min' },
+    alt: "Plage de Messakti à Ikaria au coucher du soleil, baigneurs, parasols de paille et mer Égée" },
+  manifesto: { h: 'Une autre façon de vivre.',
     statement: "Ikaria n'est pas simplement un séjour. C'est une immersion dans un cadre de vie.",
-    verses: [
-      'Où le corps retrouve sa place.',
-      "Où l'alimentation redevient simple.",
-      'Où le lien humain devient central.',
-      'Où le sens retrouve toute son importance.'
-    ],
+    verses: ['Où le corps retrouve sa place.', "Où l'alimentation redevient simple.", 'Où le lien humain devient central.', 'Où le sens retrouve toute son importance.'],
     close: 'Une expérience à vivre. Des enseignements à rapporter. Une autre façon de regarder le quotidien.',
-    why: "Ikaria, dans la mer Égée au large de la Turquie, est régulièrement citée parmi les « Zones Bleues », ces régions étudiées pour le grand âge de certains habitants et pour leur mode de vie. Les repas s'y prennent longtemps, on marche, on jardine, on se retrouve.",
-    note: "Nous présentons un cadre de vie et des connaissances à explorer. Ce n'est ni un traitement médical, ni une promesse d'allonger la durée de vie."
-  },
-  pillars: {
-    h: 'Quatre piliers, une île.',
-    lead: 'Et si la longévité commençait dans nos habitudes ?',
-    items: [
-      { t: 'Le mouvement', img: 'ikaria-coast', pos: '50% 60%', ratio: '4/5', w: 240,
-        alt: "Falaise de granite clair au bord d'une eau turquoise à Ikaria",
-        lines: [['Vous vivrez', 'des marches, de la mobilité douce et des activités en plein air, adaptées à chacun.'],
-                ['Vous découvrirez', 'comment le mouvement s\'intègre naturellement à la journée.'],
-                ['Vous pourrez retenir', 'une routine simple, réaliste, à reproduire chez vous.']] },
-      { t: "L'alimentation", img: 'village-salad', pos: '50% 50%', ratio: '3/2', w: 320,
-        alt: 'Salade grecque de tomate, concombre et feta dans un bol émaillé',
-        lines: [['Vous vivrez', 'des repas de cuisine méditerranéenne locale, partagés à table.'],
-                ['Vous découvrirez', 'les produits, les gestes et les saisons qui composent l\'assiette.'],
-                ['Vous pourrez retenir', 'des repères simples pour mieux composer vos repas.']] },
-      { t: 'Le lien humain', img: 'panigiri', pos: '50% 40%', ratio: '1/1', w: 190,
-        alt: "Habitants et visiteurs dansant en cercle lors d'une fête de village",
-        lines: [['Vous vivrez', 'des rencontres avec des habitants, de la musique, des tables partagées.'],
-                ['Vous découvrirez', 'la place de la communauté dans le quotidien insulaire.'],
-                ['Vous pourrez retenir', 'des façons de cultiver vos relations au quotidien.']] },
-      { t: 'Le sens', img: 'olive-trees', pos: '55% 60%', ratio: '4/5', w: 260,
-        alt: 'Trois oliviers dans une prairie verte, montagnes dans la brume',
-        lines: [['Vous vivrez', 'des temps de pause, d\'écoute et d\'introspection guidée, toujours facultatifs.'],
-                ['Vous découvrirez', 'ce qui compte vraiment pour vous, à votre rythme.'],
-                ['Vous pourrez retenir', 'quelques priorités, formulées avec vos mots.']] }
-    ]
-  },
-  verbs: {
-    label: 'Une journée à Ikaria',
-    items: [
-      { v: 'Marcher', img: 'seychelles-beach', pos: '50% 50%', s: "Le matin, le corps se met en route : sentiers, mer, mobilité douce.",
-        alt: "Crique d'eau turquoise entre des rochers blancs, une barque rouge au large" },
-      { v: 'Danser', img: 'summer-revelry', pos: '50% 50%', s: "Le soir, la musique rassemble : tables partagées, danses de village.",
-        alt: 'Foule dansant en rond sous les arbres lors d’une fête de village à Ikaria' },
-      { v: 'Respirer', img: 'kerame-evdilos', pos: '50% 82%', s: "Entre les deux, du temps pour soi : une pause, une conversation, la mer.",
-        alt: "Baie d'Ikaria à l'aube, village sur la colline et mer calme" }
+    note: "IKARIA n'est ni une expérience religieuse, ni un traitement médical, ni une promesse d'allonger la durée de vie.",
+    archH: 'Trois guides, une lumière.',
+    arch: [['Le Sage', 'Savoir, pédagogie, curiosité.'], ["L'Explorateur", 'Découverte, nature, immersion culturelle.'], ['Le Créateur', 'Musique, création, expression.'], ['Apollon', "Image symbolique de la lumière, de l'art et de l'harmonie."]] },
+  story: { id: 'histoire', h: "Ikaria, l'histoire.", head: 'Une île. Un héritage. Une autre façon de vivre.', rail: "Les cinq chapitres",
+    chapters: [
+      { k: "L'île", img: 'karavostamo', pos: '60% 50%', ratio: '3/2', tag: 'Géographie',
+        alt: "Village d'Ikaria, maisons blanches aux volets bleus au pied de la montagne", cap: 'Karavostamo, côte sud d’Ikaria.',
+        t: "Ikaria s'étire dans l'est de la mer Égée, au sud-ouest de Samos. Une chaîne de montagnes, l'Atheras, domine des côtes rocheuses, des criques et des villages accrochés aux collines. Sentiers, oliviers, maisons de pierre : c'est un paysage qui se parcourt à pied." },
+      { k: "La légende d'Icare", img: 'icarus-statue', pos: '35% 40%', ratio: '3/2', tag: 'Mythologie',
+        alt: "Statue métallique d'Icare aux ailes déployées sur la digue du port d'Agios Kirykos au crépuscule", cap: "Statue d'Icare (Nikos Ikaris, 1980), port d'Agios Kirykos.",
+        t: "Selon la mythologie grecque, Icare s'échappe du labyrinthe de Crète avec des ailes de plumes et de cire fabriquées par son père, Dédale. Il vole trop près du soleil, la cire fond et il tombe dans la mer. La tradition associe ce récit au nom de l'île. C'est une légende, pas un fait historique. Nous la lisons comme une image de l'équilibre et de la mesure : ni trop haut, ni trop près des vagues." },
+      { k: "L'esprit d'Apollon", img: 'apollo-kitharoidos', pos: '50% 30%', ratio: '3/2', tag: 'Mythologie',
+        alt: "Statue de marbre d'Apollon tenant une lyre, musée de Berlin", cap: "Apollon à la lyre, statue conservée à Berlin. Cette œuvre ne provient pas d'Ikaria.",
+        t: "Dans la mythologie grecque, Apollon est associé à la musique, à la poésie, à la lumière, aux arts, à l'harmonie et à la guérison. Les Muses, figures de l'inspiration artistique, l'accompagnent. Nous retenons ces figures comme une source d'inspiration culturelle pour l'identité du séjour. Nous ne prétendons pas qu'Ikaria ait été un grand centre du culte d'Apollon, et la mythologie ne prouve aucun bénéfice thérapeutique." },
+      { k: 'Les panigiria', img: 'kampos', pos: '50% 50%', ratio: '3/2', tag: 'Culture vivante',
+        alt: "Longue table de fête éclairée de nuit devant une chapelle de pierre blanche à Kampos, Ikaria", cap: 'Repas partagé devant une chapelle, Kampos.',
+        t: "Les panigiria sont les fêtes traditionnelles de l'île, souvent liées à un saint patron : musique locale, danses, repas partagés, rencontres entre générations. Elles font partie de l'identité sociale d'Ikaria et transmettent des chants, des gestes et des histoires. Nous ne promettons la présence à une fête précise que lorsque dates, lieux et accès sont confirmés." },
+      { k: 'Un autre rythme de vie', img: 'olive-trees', pos: '55% 60%', ratio: '3/2', tag: 'Longévité',
+        alt: 'Trois oliviers dans une prairie verte, montagnes dans la brume', cap: 'Oliviers dans la campagne grecque.',
+        t: "Paysages, table, marche, communauté : l'île offre un quotidien où certaines habitudes se prolongent naturellement. Ikaria est associée au concept des Zones Bleues, né d'observations sur des régions où l'on vit longtemps. Ces travaux sont observationnels : ils décrivent des corrélations et ne prouvent pas qu'une habitude précise prolonge la vie. Nous les prenons comme une invitation à la curiosité, jamais comme une promesse." }
     ],
-    note: "Aperçu illustratif. Le programme détaillé est transmis sur demande."
-  },
-  myth: {
-    h: 'Mythe, histoire, interprétation.',
-    p: "Trois niveaux, que nous distinguons toujours clairement.",
+    close1: "Il ne s'agit pas seulement de découvrir une île.", close2: "Il s'agit de découvrir ce qu'elle peut nous apprendre." },
+  pillars: { id: 'longevite', h: 'La longévité.', lead: 'Et si elle commençait dans nos habitudes ?',
     items: [
-      ['Mythologie.', "Selon la tradition grecque, Icare serait tombé en mer près de l'île qui porte désormais son nom. C'est un récit, pas un fait historique."],
-      ['Histoire.', "Ikaria a une longue histoire insulaire, faite d'isolement, d'agriculture de subsistance et d'entraide."],
-      ['Interprétation.', "Apollon (l'harmonie), Dionysos (le partage) et les Muses (la musique, les arts) inspirent notre façon de composer les journées. Tout rituel est optionnel et expliqué à l'avance."]
-    ]
-  },
-  program: {
-    h: "Ce que comprend l'expérience",
-    note: 'Uniquement des éléments confirmés.',
-    groups: [
-      ['Apprendre', [['Ateliers sur les quatre piliers', 'Mouvement, alimentation, lien humain, sens.'],
-                     ['Animateurs nommés', 'Un accompagnement sur place, du début à la fin.']]],
-      ['Vivre', [['Activités de mouvement', 'En plein air, adaptables à chacun.'],
-                 ['Expériences locales', 'Rencontres culturelles avec les habitants.'],
-                 ['Temps personnel', 'Pour se poser, écrire, ne rien faire.']]],
-      ['Partager', [['Repas', 'De la cuisine locale, autour de longues tables.'],
-                    ['Hébergement', 'Détails communiqués avec le programme.']]]
-    ],
-    end1: 'Dates, tarif, capacité et conditions d’annulation',
-    end2: 'communiqués avec le programme complet.',
-    alt: "Village d'Ikaria, maisons blanches aux volets bleus sur une colline"
-  },
-  who: {
-    h: 'Pour qui ?',
-    lead: 'Pour celles et ceux qui veulent vivre plus intentionnellement.',
+      { t: 'Le mouvement', img: 'ikaria-coast', pos: '50% 60%', ratio: '4/5', w: 240, alt: "Falaise de granite clair au bord d'une eau turquoise à Ikaria",
+        lines: [['Vous vivrez', 'des marches, de la mobilité douce et des activités en plein air, adaptées à chacun.'], ['Vous découvrirez', "comment le mouvement s'intègre naturellement à la journée."], ['Vous pourrez retenir', 'une routine simple, réaliste, à reproduire chez vous.']] },
+      { t: "L'alimentation", img: 'village-salad', pos: '50% 50%', ratio: '3/2', w: 320, alt: 'Salade grecque de tomate, concombre et feta dans un bol émaillé',
+        lines: [['Vous vivrez', 'des repas de cuisine méditerranéenne locale, partagés à table.'], ['Vous découvrirez', "les produits, les gestes et les saisons qui composent l'assiette."], ['Vous pourrez retenir', 'des repères simples pour mieux composer vos repas.']] },
+      { t: 'Le lien humain', img: 'panigiri', pos: '50% 40%', ratio: '1/1', w: 190, alt: "Habitants et visiteurs dansant en cercle lors d'une fête de village",
+        lines: [['Vous vivrez', 'des rencontres avec des habitants, de la musique, des tables partagées.'], ['Vous découvrirez', 'la place de la communauté dans le quotidien insulaire.'], ['Vous pourrez retenir', 'des façons de cultiver vos relations au quotidien.']] },
+      { t: 'Le sens', img: 'olive-trees', pos: '55% 60%', ratio: '4/5', w: 260, alt: 'Trois oliviers dans une prairie verte, montagnes dans la brume',
+        lines: [['Vous vivrez', "des temps de pause, d'écoute et d'introspection guidée, toujours facultatifs."], ['Vous découvrirez', 'ce qui compte vraiment pour vous, à votre rythme.'], ['Vous pourrez retenir', 'quelques priorités, formulées avec vos mots.']] }
+    ] },
+  harmony: { id: 'harmonie', h: "L'harmonie.", head: 'Le corps. L’esprit. La musique. La nature.', second: 'Retrouver un autre rythme.',
+    p: "La musique est ici une expérience artistique, émotionnelle et sociale, au même titre que la marche ou la table. Les moments ci-dessous sont envisagés et seront confirmés avec l'organisateur. Aucun musicien ni concert n'est annoncé à ce stade.",
+    listH: 'Moments envisagés, sous réserve de confirmation',
+    list: ['Séances de musique acoustique', 'Concerts en direct', "Écoute en plein air", 'Relaxation guidée avec musique', 'Découverte de la musique traditionnelle grecque', 'Danse locale', 'Rassemblements musicaux au coucher du soleil', 'Moments de silence partagés', 'Sons de la nature', 'Mouvement rythmé', 'Expression créative'],
+    note: "Nous n'affirmons pas que des fréquences sonores prolongent la vie, inversent le vieillissement biologique ou soignent une maladie.",
+    listen: 'Écouter Ikaria',
+    img1: 'karas-ensemble', alt1: 'Photographie ancienne d’un ensemble de musique traditionnelle grecque : oud, violon, clarinette et qanún', cap1: 'Ensemble de musique traditionnelle grecque, années 1950 (archive). Il ne s’agit pas d’artistes du séjour.',
+    img2: 'bouzouki-athens', alt2: 'Musicien jouant du bouzouki assis sur un muret, sous des oliviers à Athènes', cap2: 'Joueur de bouzouki à Athènes. Il ne s’agit pas d’un artiste du séjour.' },
+  together: { id: 'ensemble', h: "L'art de vivre ensemble.", p: "Musique, danse, cuisine méditerranéenne, conversation, communauté, célébration, nature : à Ikaria, tout se tient. Nous présenterons, avec leur accord, des musiciens, cuisiniers et artisans locaux. Les habitants ne sont pas une attraction : l'échange est un échange.",
+    words: ['Musique', 'Danse', 'Cuisine', 'Conversation', 'Communauté', 'Célébration', 'Nature'],
+    img1: 'summer-revelry', alt1: 'Foule dansant en rond sous les arbres lors d’une fête de village à Ikaria', cap1: "Fête de village à Ikaria.",
+    img2: 'lagkada-festival', alt2: 'Habitants et visiteurs dansant serrés lors d’un festival à Lagkada, Ikaria', cap2: 'Festival de Lagkada, Ikaria.' },
+  exps: { h: 'Expériences signature.', badge: 'Concepts à valider avec l’organisateur', note: "Aucune de ces expériences n'est incluse tant qu'elle n'est pas validée sur le plan opérationnel.",
     items: [
-      ['Les curieux de longévité', 'Nutrition, mouvement, habitudes : comprendre avant d’appliquer.'],
-      ['Les professionnels pressés', 'Une vraie parenthèse, des pratiques utiles au retour.'],
-      ['Les voyageurs du bien-être', 'Une alternative authentique aux séjours détente classiques.'],
-      ['Les explorateurs culturels', 'Mythes, musique, table et rencontres sur une île singulière.'],
-      ['Les couples', 'Apprendre et partager ensemble, du temps de qualité.'],
-      ['Les voyageurs solo', 'Un petit groupe accueillant, des liens qui se créent naturellement.']
-    ]
-  },
-  faq: {
-    h: 'Vos questions.',
-    facts: [['Où', "île d'Ikaria, mer Égée, Grèce"], ['Format', 'petit groupe'],
-            ['Dates et tarif', 'communiqués avec le programme'], ['Venir', 'informations de voyage avec le programme']],
-    items: [
-      ['Quel niveau physique faut-il ?', "Aucun niveau particulier n'est exigé. Les activités sont pensées pour être adaptables. Le détail est précisé dans le programme."],
-      ['Puis-je venir seul(e) ?', 'Oui. Le format en petit groupe favorise les rencontres et chacun garde du temps personnel.'],
-      ['Et pour les régimes alimentaires ?', 'Indiquez vos besoins au moment de la demande. Nous les étudions avec vous avant toute réservation.'],
-      ['Les pratiques de relaxation ou spirituelles sont-elles obligatoires ?', 'Non. Toute pratique symbolique ou contemplative est facultative et expliquée à l’avance.'],
-      ['Est-ce un séjour médical ?', "Non. IKARIA est une expérience éducative et culturelle. Elle ne remplace aucun avis ou suivi médical."],
-      ["Quels sont le tarif et les conditions d'annulation ?", 'Ils sont communiqués clairement dans le programme, avant tout engagement.']
-    ],
-    cta: 'Recevoir le programme',
-    alt1: "Baie d'Ikaria à l'aube, vue depuis la colline", alt2: 'Plage de Messakti au coucher du soleil'
-  },
-  contact: {
-    h: 'Recevez le programme.',
-    p: 'Sans engagement. Une réponse personnelle.',
-    first: 'Prénom', email: 'E-mail', who: 'Je suis plutôt',
-    whoOpts: ['Je préfère ne pas préciser', 'Curieux de longévité', 'Professionnel en quête de pause', 'Voyageur du bien-être', 'Explorateur culturel', 'En couple', 'Seul(e)'],
-    msg: 'Un mot pour nous (facultatif)',
-    consent: "J'accepte d'être recontacté(e) au sujet d'IKARIA. Mes données ne servent qu'à cela.",
-    send: 'Recevoir le programme',
-    err: "Merci de renseigner votre prénom, un e-mail valide et d'accepter d'être recontacté(e).",
-    ok: "Votre messagerie s'ouvre. Il ne reste qu'à envoyer.",
-    subj: 'Demande de programme IKARIA', alt: "Eau turquoise et falaises sombres d'Ikaria au crépuscule"
-  },
-  footer: {
-    cols: [['Programme', ['Les piliers|#piliers', 'Ce qui est inclus|#programme', 'Questions|#faq']],
-           ['Île', ['Ikaria, mer Égée', 'Grèce']],
-           ['Langues', ['Français', 'English|__OTHER__']],
-           ['Contact', ['Demande de programme|#contact']]],
-    legal: "IKARIA est une expérience éducative et culturelle. Elle ne constitue ni un traitement médical, ni une promesse d'allonger la durée de vie. Les mythes sont présentés comme tels.",
-    pictures: 'Photographies', copy: '© 2026 IKARIA · The Art of Living Longer.'
-  }
+      ['Le lever d’Apollon', "Une matinée inspirée par la lumière, le mouvement doux, la respiration et la nature.", 'kerame-evdilos', "Baie d'Ikaria à l'aube, village sur la colline et mer calme", '50% 70%'],
+      ['La table égéenne', "Un repas méditerranéen partagé, autour des produits locaux et de la conversation.", 'village-salad', 'Salade grecque de tomate, concombre et feta dans un bol émaillé', '50% 50%'],
+      ["La session d'harmonie", "Une expérience musicale acoustique dans un cadre naturel et calme.", 'bouzouki-athens', 'Musicien jouant du bouzouki sous des oliviers', '50% 40%'],
+      ["La marche ikarienne", "Découvrir l'île par le mouvement naturel et l'exploration culturelle.", 'olive-trees', 'Trois oliviers dans une prairie verte, montagnes dans la brume', '55% 60%'],
+      ['Le rassemblement du soir', "Un moment intime de musique, de réflexion et de lien humain au coucher du soleil.", 'messakti-sunset', 'Plage de Messakti au coucher du soleil', '50% 52%'],
+      ['L’expérience panigiri', "La découverte d'une fête traditionnelle locale, lorsque les dates et l'organisation sont confirmées.", 'kampos', 'Longue table de fête éclairée de nuit devant une chapelle à Kampos', '50% 50%']
+    ] },
+  day: { id: 'journee', h: 'Une journée, de l’aube au soir.', note: 'Programme illustratif, sous réserve de confirmation.', hear: 'À entendre', see: 'À voir',
+    phases: [
+      ['Matin', 'Lumière', "Lumière du matin sur la mer Égée. Mouvement doux. Petit-déjeuner méditerranéen.", 'le vent, la mer, les premières voix', "la côte qui s'éclaire", 'kerame-evdilos', 'Baie d’Ikaria à l’aube', '50% 70%'],
+      ['Midi', 'Découverte', 'Éducation à la longévité. Culture locale. Nature. Repas partagé.', 'conversations, cigales, vaisselle', 'sentiers et pierres blanches', 'seychelles-beach', 'Crique turquoise d’Ikaria', '50% 50%'],
+      ['Après-midi', 'Harmonie', 'Temps personnel. Détente. Musique. Exploration créative.', 'cordes acoustiques, feuilles', 'oliviers, ombres longues', 'olive-trees', 'Oliviers en Grèce', '55% 60%'],
+      ['Soir', 'Connexion', 'Table méditerranéenne partagée. Musique acoustique. Conversation. Coucher du soleil.', 'musique, voix, vagues', "le soleil qui descend sur l'Égée", 'messakti-sunset', 'Messakti au coucher du soleil', '50% 52%']
+    ] },
+  program: { id: 'programme', h: "Ce que comprend l'expérience", note: 'Uniquement des éléments confirmés.',
+    groups: [['Apprendre', [['Ateliers sur les quatre piliers', 'Mouvement, alimentation, lien humain, sens.'], ['Animateurs nommés', 'Un accompagnement sur place, du début à la fin.']]], ['Vivre', [['Activités de mouvement', 'En plein air, adaptables à chacun.'], ['Expériences locales', 'Rencontres culturelles avec les habitants.'], ['Temps personnel', 'Pour se poser, écrire, ne rien faire.']]], ['Partager', [['Repas', 'De la cuisine locale, autour de longues tables.'], ['Hébergement', 'Détails communiqués avec le programme.']]]],
+    end1: 'Dates, tarif, capacité et conditions d’annulation', end2: 'communiqués avec le programme complet.', img: 'ikaria-coast', pos: '50% 60%', alt: "Falaise de granite clair au bord d'une eau turquoise à Ikaria" },
+  guides: { id: 'accompagnateurs', h: 'Vos accompagnateurs.', p: "Les animateurs et intervenants seront présentés ici avec leurs qualifications vérifiées et leur accord. Aucun nom n'est affiché tant qu'il n'est pas confirmé.",
+    roles: [['Un guide longévité', 'Pour comprendre les habitudes de vie, sans promesse médicale.'], ['Un animateur mouvement', 'Marche, mobilité douce, respiration.'], ['Des hôtes locaux', 'Cuisiniers, musiciens, artisans de l’île, présentés avec leur permission.']],
+    cta: "Être informé(e) de l'équipe", img: 'panigiri', alt: "Habitants et visiteurs dansant en cercle lors d'une fête de village" },
+  who: { h: 'Pour qui ?', lead: 'Pour celles et ceux qui veulent vivre plus intentionnellement.',
+    items: [['Les curieux de longévité', 'Nutrition, mouvement, habitudes : comprendre avant d’appliquer.'], ['Les professionnels pressés', 'Une vraie parenthèse, des pratiques utiles au retour.'], ['Les voyageurs du bien-être', 'Une alternative authentique aux séjours détente classiques.'], ['Les explorateurs culturels', 'Mythes, musique, table et rencontres sur une île singulière.'], ['Les couples', 'Apprendre et partager ensemble, du temps de qualité.'], ['Les voyageurs solo', 'Un petit groupe accueillant, des liens qui se créent naturellement.']] },
+  faq: { h: 'Vos questions.', facts: faqFacts.fr,
+    items: [['Quel niveau physique faut-il ?', "Aucun niveau particulier n'est exigé. Les activités sont pensées pour être adaptables. Le détail est précisé dans le programme."], ['Puis-je venir seul(e) ?', 'Oui. Le format en petit groupe favorise les rencontres et chacun garde du temps personnel.'], ['Et pour les régimes alimentaires ?', 'Indiquez vos besoins au moment de la demande. Nous les étudions avec vous avant toute réservation.'], ['Les pratiques de relaxation ou spirituelles sont-elles obligatoires ?', 'Non. Toute pratique symbolique ou contemplative est facultative et expliquée à l’avance.'], ['Est-ce un séjour médical ?', "Non. IKARIA est une expérience éducative et culturelle. Elle ne remplace aucun avis ou suivi médical."], ["Quels sont le tarif et les conditions d'annulation ?", 'Ils sont communiqués clairement dans le programme, avant tout engagement.']],
+    cta: 'Recevoir le programme', alt1: "Baie d'Ikaria à l'aube, vue depuis la colline", alt2: 'Plage de Messakti au coucher du soleil' },
+  contact: { id: 'contact', h: 'Réservez votre place.', p: "Sans engagement : nous vous répondons personnellement, avec le programme confirmé.",
+    first: 'Prénom', email: 'E-mail', who: 'Je suis plutôt', whoOpts: ['Je préfère ne pas préciser', 'Curieux de longévité', 'Professionnel en quête de pause', 'Voyageur du bien-être', 'Explorateur culturel', 'En couple', 'Seul(e)'],
+    msg: 'Un mot pour nous (facultatif)', consent: "J'accepte d'être recontacté(e) au sujet d'IKARIA. Mes données ne servent qu'à cela.", send: 'Réserver ma place',
+    err: "Merci de renseigner votre prénom, un e-mail valide et d'accepter d'être recontacté(e).", ok: "Votre messagerie s'ouvre. Il ne reste qu'à envoyer.", subj: 'Demande de programme IKARIA', alt: "Eau turquoise et falaises sombres d'Ikaria au crépuscule" },
+  sound: { label: 'Écouter Ikaria', pause: 'Mettre en pause', play: 'Lecture', mute: 'Couper le son', unmute: 'Rétablir le son', chapters: "L'aube|La mer Égée|L'esprit d'Apollon|Les traditions|Le crépuscule", chapterLabel: 'Chapitres sonores',
+    note: "Composition sonore originale, générée dans votre navigateur. Désactivée par défaut.", close: 'Fermer' },
+  footer: { cols: [['Parcours', ["L'expérience|#experience", "Ikaria, l'histoire|#histoire", 'La longévité|#longevite', "L'harmonie|#harmonie"]], ['Séjour', ['Le programme|#programme', 'Vos accompagnateurs|#accompagnateurs', 'Questions|#faq']], ['Langues', ['Français', 'English|__OTHER__']], ['Contact', ['Réserver ma place|#contact']]],
+    legal: "IKARIA est une expérience éducative et culturelle. Elle ne constitue ni une expérience religieuse, ni un traitement médical, ni une promesse d'allonger la durée de vie. Les mythes sont présentés comme tels.", pictures: 'Photographies', copy: '© 2026 IKARIA · The Art of Living Longer.' }
 };
 
 export const en = {
-  lang: 'en', home: '../', other: '../', otherLabel: 'FR', otherName: 'Version française',
-  base: '../', root: 'https://kaizen-agi.github.io/ikaria-retraite/en/',
+  lang: 'en', other: '../', otherLabel: 'FR', base: '../', root: 'https://kaizen-agi.github.io/ikaria-retraite/en/',
   title: 'IKARIA | Blue Zone Immersion | The Art of Living Longer',
-  desc: 'IKARIA: a small-group immersion on the Greek island of Ikaria, a Blue Zone. Four pillars, one island, another way of living. Get the programme.',
-  ogTitle: 'IKARIA | Blue Zone Immersion',
-  ogDesc: 'Where ancient wisdom meets modern science.',
-  skip: 'Skip to content',
-  nav: { piliers: 'The pillars', faq: 'Questions', prog: 'Programme' },
-  hero: {
-    l1: 'Ikaria', l2: 'Blue Zone',
-    sub: 'A small-group immersion on the Greek island of Ikaria, where ancient wisdom meets modern longevity science.',
-    cta: 'Get the programme',
-    alt: 'Cove on Ikaria at sunset, Aegean Sea, dark cliffs and turquoise waves'
-  },
-  intro: {
-    h: 'The art of<br>living longer.',
-    cap1: 'Messakti, on the north coast of Ikaria, at sunset.',
-    live: {
-      now: 'On Ikaria it is <b>{t}</b>.',
-      set: 'Sunset in <b>{d}</b>.',
-      rise: 'Sunrise in <b>{d}</b>.',
-      fallback: 'On Ikaria, the sun sets over the Aegean every evening.',
-      h: 'h', min: 'min'
-    },
-    alt: 'Messakti beach on Ikaria at sunset, swimmers, straw parasols and the Aegean Sea'
-  },
-  manifesto: {
-    h: 'Another way of living.',
-    statement: 'Ikaria is not simply a stay. It is an immersion in a way of life.',
-    verses: [
-      'Where the body finds its place again.',
-      'Where food becomes simple again.',
-      'Where human connection takes centre stage.',
-      'Where meaning matters again.'
-    ],
+  desc: 'IKARIA: a small-group immersion on the Greek island of Ikaria, between ancient wisdom, longevity science and music. Get the programme.',
+  ogTitle: 'IKARIA | Blue Zone Immersion', ogDesc: 'Where ancient wisdom meets modern science.',
+  skip: 'Skip to content', menu: 'Menu', navLabel: 'Main navigation',
+  nav: { sub: 'Longevity retreat', links: [['experience', 'The experience'], ['histoire', 'Ikaria, the story'], ['longevite', 'Longevity'], ['harmonie', 'Harmony'], ['programme', 'The programme'], ['accompagnateurs', 'Your guides']], cta: 'Book my place' },
+  hero: { l1: 'Ikaria', l2: 'Blue Zone', sub: 'A small-group immersion on the Greek island of Ikaria, where ancient wisdom meets modern longevity science.', cta: 'Get the programme', alt: 'Cove on Ikaria at sunset, Aegean Sea, dark cliffs and turquoise waves' },
+  intro: { h: 'The art of<br>living longer.', cap1: 'Messakti, on the north coast of Ikaria, at sunset.',
+    live: { now: 'On Ikaria it is <b>{t}</b>.', set: 'Sunset in <b>{d}</b>.', rise: 'Sunrise in <b>{d}</b>.', fallback: 'On Ikaria, the sun sets over the Aegean every evening.', h: 'h', min: 'min' },
+    alt: 'Messakti beach on Ikaria at sunset, swimmers, straw parasols and the Aegean Sea' },
+  manifesto: { h: 'Another way of living.', statement: 'Ikaria is not simply a stay. It is an immersion in a way of life.',
+    verses: ['Where the body finds its place again.', 'Where food becomes simple again.', 'Where human connection takes centre stage.', 'Where meaning matters again.'],
     close: 'An experience to live. Lessons to bring home. Another way of looking at everyday life.',
-    why: 'Ikaria, in the Aegean Sea off the coast of Turkey, is regularly cited among the “Blue Zones”: regions studied for the long lives of some of their inhabitants and for their way of living. Meals last long, people walk, garden and gather.',
-    note: 'We present a way of life and knowledge to explore. This is not a medical treatment, nor a promise to extend lifespan.'
-  },
-  pillars: {
-    h: 'Four pillars, one island.',
-    lead: 'What if longevity began with our habits?',
-    items: [
-      { t: 'Movement', img: 'ikaria-coast', pos: '50% 60%', ratio: '4/5', w: 240,
-        alt: 'Pale granite cliff beside turquoise water on Ikaria',
-        lines: [['You will experience', 'walks, gentle mobility and outdoor activities, adapted to everyone.'],
-                ['You will discover', 'how movement fits naturally into the day.'],
-                ['You may take home', 'a simple, realistic routine to repeat at home.']] },
-      { t: 'Food', img: 'village-salad', pos: '50% 50%', ratio: '3/2', w: 320,
-        alt: 'Greek salad of tomato, cucumber and feta in an enamel bowl',
-        lines: [['You will experience', 'local Mediterranean meals, shared at the table.'],
-                ['You will discover', 'the products, gestures and seasons that shape the plate.'],
-                ['You may take home', 'simple guidelines to compose your meals better.']] },
-      { t: 'Human connection', img: 'panigiri', pos: '50% 40%', ratio: '1/1', w: 190,
-        alt: 'Residents and visitors dancing in a circle at a village festival',
-        lines: [['You will experience', 'meetings with local residents, music, shared tables.'],
-                ['You will discover', 'the role of community in island daily life.'],
-                ['You may take home', 'ways to nurture your relationships every day.']] },
-      { t: 'Meaning', img: 'olive-trees', pos: '55% 60%', ratio: '4/5', w: 260,
-        alt: 'Three olive trees in a green meadow, mountains in the mist',
-        lines: [['You will experience', 'time to pause, listen and reflect, guided and always optional.'],
-                ['You will discover', 'what truly matters to you, at your own pace.'],
-                ['You may take home', 'a few priorities, in your own words.']] }
-    ]
-  },
-  verbs: {
-    label: 'A day on Ikaria',
-    items: [
-      { v: 'Walk', img: 'seychelles-beach', pos: '50% 50%', s: 'In the morning the body sets out: paths, sea, gentle mobility.',
-        alt: 'Turquoise cove between white rocks, a red boat offshore' },
-      { v: 'Dance', img: 'summer-revelry', pos: '50% 50%', s: 'In the evening music gathers everyone: shared tables, village dances.',
-        alt: 'Crowd dancing in a circle under the trees at an Ikarian village festival' },
-      { v: 'Breathe', img: 'kerame-evdilos', pos: '50% 82%', s: 'In between, time for yourself: a pause, a conversation, the sea.',
-        alt: 'Ikaria bay at dawn, village on the hillside and calm sea' }
+    note: 'IKARIA is neither a religious experience, nor a medical treatment, nor a promise to extend lifespan.',
+    archH: 'Three guides, one light.',
+    arch: [['The Sage', 'Knowledge, education, curiosity.'], ['The Explorer', 'Discovery, nature, cultural immersion.'], ['The Creator', 'Music, creativity, expression.'], ['Apollo', 'A symbol of light, art and harmony.']] },
+  story: { id: 'histoire', h: 'Ikaria, the story.', head: 'One island. One heritage. Another way of living.', rail: 'The five chapters',
+    chapters: [
+      { k: 'The island', img: 'karavostamo', pos: '60% 50%', ratio: '3/2', tag: 'Geography', alt: 'Village on Ikaria, white houses with blue shutters at the foot of the mountain', cap: 'Karavostamo, south coast of Ikaria.',
+        t: 'Ikaria stretches across the eastern Aegean, south-west of Samos. A mountain range, the Atheras, rises above rocky coasts, coves and villages clinging to the hills. Paths, olive trees, stone houses: a landscape made to be walked.' },
+      { k: 'The legend of Icarus', img: 'icarus-statue', pos: '35% 40%', ratio: '3/2', tag: 'Mythology', alt: 'Metal statue of Icarus with outstretched wings on the harbour breakwater of Agios Kirykos at dusk', cap: 'Statue of Icarus (Nikos Ikaris, 1980), Agios Kirykos harbour.',
+        t: 'In Greek mythology, Icarus escapes the Cretan labyrinth on wings of feathers and wax made by his father, Daedalus. He flies too close to the sun, the wax melts and he falls into the sea. Tradition links the tale to the island’s name. It is a legend, not a historical fact. We read it as an image of balance and measure: not too high, not too close to the waves.' },
+      { k: 'The spirit of Apollo', img: 'apollo-kitharoidos', pos: '50% 30%', ratio: '3/2', tag: 'Mythology', alt: 'Marble statue of Apollo holding a lyre, Berlin museum', cap: 'Apollo with a lyre, a statue kept in Berlin. This work does not come from Ikaria.',
+        t: 'In Greek mythology, Apollo is associated with music, poetry, light, the arts, harmony and healing. The Muses, figures of artistic inspiration, accompany him. We take these figures as a cultural inspiration for the identity of the stay. We do not claim that Ikaria was a major centre of Apollo worship, and mythology proves no therapeutic benefit.' },
+      { k: 'The panigiria', img: 'kampos', pos: '50% 50%', ratio: '3/2', tag: 'Living culture', alt: 'Long festive table lit at night in front of a white stone chapel at Kampos, Ikaria', cap: 'Shared meal in front of a chapel, Kampos.',
+        t: 'Panigiria are the island’s traditional feasts, often tied to a patron saint: local music, dances, shared meals, meetings between generations. They are part of Ikaria’s social identity and pass on songs, gestures and stories. We promise attendance at a specific festival only once dates, places and access are confirmed.' },
+      { k: 'Another rhythm of life', img: 'olive-trees', pos: '55% 60%', ratio: '3/2', tag: 'Longevity', alt: 'Three olive trees in a green meadow, mountains in the mist', cap: 'Olive trees in the Greek countryside.',
+        t: 'Landscapes, table, walking, community: the island offers a daily life where some habits come naturally. Ikaria is associated with the Blue Zones concept, born from observations of regions where people live long. This work is observational: it describes correlations and does not prove that any single habit extends life. We take it as an invitation to curiosity, never as a promise.' }
     ],
-    note: 'Illustrative outline. The detailed programme is sent on request.'
-  },
-  myth: {
-    h: 'Myth, history, interpretation.',
-    p: 'Three levels, always clearly distinguished.',
+    close1: 'It is not only about discovering an island.', close2: 'It is about discovering what it can teach us.' },
+  pillars: { id: 'longevite', h: 'Longevity.', lead: 'What if it began with our habits?',
     items: [
-      ['Mythology.', 'According to Greek tradition, Icarus fell into the sea near the island that now bears his name. It is a story, not a historical fact.'],
-      ['History.', 'Ikaria has a long island history of isolation, subsistence farming and mutual help.'],
-      ['Interpretation.', 'Apollo (harmony), Dionysus (sharing) and the Muses (music, the arts) inspire how we compose our days. Every ritual is optional and explained beforehand.']
-    ]
-  },
-  program: {
-    h: 'What the experience includes',
-    note: 'Confirmed elements only.',
-    groups: [
-      ['Learn', [['Workshops on the four pillars', 'Movement, food, human connection, meaning.'],
-                 ['Named facilitators', 'On-site support from start to finish.']]],
-      ['Live', [['Movement activities', 'Outdoors, adaptable to everyone.'],
-                ['Local experiences', 'Cultural encounters with residents.'],
-                ['Personal time', 'To settle, write, or do nothing.']]],
-      ['Share', [['Meals', 'Local cooking around long tables.'],
-                 ['Accommodation', 'Details provided with the programme.']]]
-    ],
-    end1: 'Dates, price, capacity and cancellation terms',
-    end2: 'are provided with the full programme.',
-    alt: 'Village on Ikaria, white houses with blue shutters on a hillside'
-  },
-  who: {
-    h: 'Who it’s for.',
-    lead: 'For those who want to live more intentionally.',
+      { t: 'Movement', img: 'ikaria-coast', pos: '50% 60%', ratio: '4/5', w: 240, alt: 'Pale granite cliff beside turquoise water on Ikaria',
+        lines: [['You will experience', 'walks, gentle mobility and outdoor activities, adapted to everyone.'], ['You will discover', 'how movement fits naturally into the day.'], ['You may take home', 'a simple, realistic routine to repeat at home.']] },
+      { t: 'Food', img: 'village-salad', pos: '50% 50%', ratio: '3/2', w: 320, alt: 'Greek salad of tomato, cucumber and feta in an enamel bowl',
+        lines: [['You will experience', 'local Mediterranean meals, shared at the table.'], ['You will discover', 'the products, gestures and seasons that shape the plate.'], ['You may take home', 'simple guidelines to compose your meals better.']] },
+      { t: 'Human connection', img: 'panigiri', pos: '50% 40%', ratio: '1/1', w: 190, alt: 'Residents and visitors dancing in a circle at a village festival',
+        lines: [['You will experience', 'meetings with local residents, music, shared tables.'], ['You will discover', 'the role of community in island daily life.'], ['You may take home', 'ways to nurture your relationships every day.']] },
+      { t: 'Meaning', img: 'olive-trees', pos: '55% 60%', ratio: '4/5', w: 260, alt: 'Three olive trees in a green meadow, mountains in the mist',
+        lines: [['You will experience', 'time to pause, listen and reflect, guided and always optional.'], ['You will discover', 'what truly matters to you, at your own pace.'], ['You may take home', 'a few priorities, in your own words.']] }
+    ] },
+  harmony: { id: 'harmonie', h: 'Harmony.', head: 'The body. The mind. The music. The nature.', second: 'Finding another rhythm.',
+    p: 'Music here is an artistic, emotional and social experience, just like walking or the table. The moments below are envisaged and will be confirmed with the organiser. No musician or concert is announced at this stage.',
+    listH: 'Envisaged moments, subject to confirmation',
+    list: ['Acoustic music sessions', 'Live performances', 'Outdoor listening', 'Guided relaxation with music', 'Discovering traditional Greek music', 'Local dance', 'Sunset musical gatherings', 'Shared moments of silence', 'Nature soundscapes', 'Rhythmic movement', 'Creative expression'],
+    note: 'We do not claim that sound frequencies extend life, reverse biological ageing or treat any condition.',
+    listen: 'Listen to Ikaria',
+    img1: 'karas-ensemble', alt1: 'Old photograph of a traditional Greek music ensemble: oud, violin, clarinet and qanun', cap1: 'Traditional Greek music ensemble, 1950s (archive). Not artists of the stay.',
+    img2: 'bouzouki-athens', alt2: 'Musician playing the bouzouki seated on a low wall under olive trees in Athens', cap2: 'Bouzouki player in Athens. Not an artist of the stay.' },
+  together: { id: 'ensemble', h: 'The art of living together.', p: 'Music, dance, Mediterranean food, conversation, community, celebration, nature: on Ikaria it all holds together. With their agreement, we will introduce local musicians, cooks and artisans. Residents are not an attraction: an exchange is an exchange.',
+    words: ['Music', 'Dance', 'Food', 'Conversation', 'Community', 'Celebration', 'Nature'],
+    img1: 'summer-revelry', alt1: 'Crowd dancing in a circle under the trees at a village festival on Ikaria', cap1: 'Village festival on Ikaria.',
+    img2: 'lagkada-festival', alt2: 'Residents and visitors dancing close together at the Lagkada festival, Ikaria', cap2: 'Lagkada festival, Ikaria.' },
+  exps: { h: 'Signature experiences.', badge: 'Concepts to be validated with the organiser', note: 'None of these experiences is included until it has been validated operationally.',
     items: [
-      ['The longevity-curious', 'Nutrition, movement, habits: understand before applying.'],
-      ['Busy professionals', 'A real pause, with practices that are useful on return.'],
-      ['Wellness travellers', 'An authentic alternative to conventional relaxation holidays.'],
-      ['Cultural explorers', 'Myths, music, food and encounters on a singular island.'],
-      ['Couples', 'Learn and share together, quality time.'],
-      ['Solo travellers', 'A welcoming small group, connections that form naturally.']
-    ]
-  },
-  faq: {
-    h: 'Your questions.',
-    facts: [['Where', 'island of Ikaria, Aegean Sea, Greece'], ['Format', 'small group'],
-            ['Dates and price', 'provided with the programme'], ['Getting there', 'travel information with the programme']],
-    items: [
-      ['What fitness level is required?', 'No particular level is required. Activities are designed to be adaptable. Details are given in the programme.'],
-      ['Can I come on my own?', 'Yes. The small-group format encourages meetings, and everyone keeps personal time.'],
-      ['What about dietary requirements?', 'Tell us your needs when you request the programme. We review them with you before any booking.'],
-      ['Are relaxation or spiritual practices mandatory?', 'No. Any symbolic or contemplative practice is optional and explained in advance.'],
-      ['Is this a medical stay?', 'No. IKARIA is an educational and cultural experience. It does not replace medical advice or follow-up.'],
-      ['What are the price and cancellation terms?', 'They are clearly stated in the programme, before any commitment.']
-    ],
-    cta: 'Get the programme',
-    alt1: 'Ikaria bay at dawn seen from the hillside', alt2: 'Messakti beach at sunset'
-  },
-  contact: {
-    h: 'Get the programme.',
-    p: 'No commitment. A personal reply.',
-    first: 'First name', email: 'E-mail', who: 'I am mostly',
-    whoOpts: ['I prefer not to say', 'Longevity-curious', 'Professional seeking a pause', 'Wellness traveller', 'Cultural explorer', 'Travelling as a couple', 'Travelling solo'],
-    msg: 'A word for us (optional)',
-    consent: 'I agree to be contacted about IKARIA. My data is used for that only.',
-    send: 'Get the programme',
-    err: 'Please enter your first name, a valid e-mail and accept to be contacted.',
-    ok: 'Your mail app is opening. Just press send.',
-    subj: 'IKARIA programme request', alt: 'Turquoise water and dark cliffs on Ikaria at dusk'
-  },
-  footer: {
-    cols: [['Programme', ['The pillars|#piliers', 'What is included|#programme', 'Questions|#faq']],
-           ['Island', ['Ikaria, Aegean Sea', 'Greece']],
-           ['Languages', ['Français|__OTHER__', 'English']],
-           ['Contact', ['Programme request|#contact']]],
-    legal: 'IKARIA is an educational and cultural experience. It is neither a medical treatment nor a promise to extend lifespan. Myths are presented as such.',
-    pictures: 'Photographs', copy: '© 2026 IKARIA · The Art of Living Longer.'
-  }
+      ['The Apollo Sunrise', 'A morning inspired by sunlight, gentle movement, breathing and the natural surroundings.', 'kerame-evdilos', 'Ikaria bay at dawn, village on the hillside and calm sea', '50% 70%'],
+      ['The Aegean Table', 'A shared Mediterranean meal celebrating local ingredients and conversation.', 'village-salad', 'Greek salad of tomato, cucumber and feta in an enamel bowl', '50% 50%'],
+      ['The Harmony Session', 'An acoustic musical experience in a peaceful natural setting.', 'bouzouki-athens', 'Musician playing the bouzouki under olive trees', '50% 40%'],
+      ['The Ikarian Walk', 'Discovering the island through natural movement and cultural exploration.', 'olive-trees', 'Three olive trees in a green meadow, mountains in the mist', '55% 60%'],
+      ['The Sunset Gathering', 'An intimate moment of music, reflection and human connection at sunset.', 'messakti-sunset', 'Messakti beach at sunset', '50% 52%'],
+      ['The Panigiri Experience', 'Discovering a traditional local celebration, when dates and arrangements are confirmed.', 'kampos', 'Long festive table lit at night in front of a chapel at Kampos', '50% 50%']
+    ] },
+  day: { id: 'journee', h: 'One day, from dawn to evening.', note: 'Illustrative programme, subject to confirmation.', hear: 'You may hear', see: 'You may see',
+    phases: [
+      ['Morning', 'Light', 'Morning light over the Aegean Sea. Gentle movement. A Mediterranean breakfast.', 'wind, sea, first voices', 'the coast lighting up', 'kerame-evdilos', 'Ikaria bay at dawn', '50% 70%'],
+      ['Midday', 'Discovery', 'Longevity education. Local culture. Nature. Shared food.', 'conversation, cicadas, cutlery', 'paths and white stones', 'seychelles-beach', 'Turquoise cove on Ikaria', '50% 50%'],
+      ['Afternoon', 'Harmony', 'Personal time. Relaxation. Music. Creative exploration.', 'acoustic strings, leaves', 'olive trees, long shadows', 'olive-trees', 'Olive trees in Greece', '55% 60%'],
+      ['Evening', 'Connection', 'A shared Mediterranean table. Acoustic music. Conversation. Sunset.', 'music, voices, waves', 'the sun sinking over the Aegean', 'messakti-sunset', 'Messakti at sunset', '50% 52%']
+    ] },
+  program: { id: 'programme', h: 'What the experience includes', note: 'Confirmed elements only.',
+    groups: [['Learn', [['Workshops on the four pillars', 'Movement, food, human connection, meaning.'], ['Named facilitators', 'On-site support from start to finish.']]], ['Live', [['Movement activities', 'Outdoors, adaptable to everyone.'], ['Local experiences', 'Cultural encounters with residents.'], ['Personal time', 'To settle, write, or do nothing.']]], ['Share', [['Meals', 'Local cooking around long tables.'], ['Accommodation', 'Details provided with the programme.']]]],
+    end1: 'Dates, price, capacity and cancellation terms', end2: 'are provided with the full programme.', img: 'ikaria-coast', pos: '50% 60%', alt: 'Pale granite cliff beside turquoise water on Ikaria' },
+  guides: { id: 'accompagnateurs', h: 'Your guides.', p: 'Facilitators and contributors will be introduced here with verified qualifications and their agreement. No name is shown until it is confirmed.',
+    roles: [['A longevity guide', 'To understand life habits, with no medical promise.'], ['A movement facilitator', 'Walking, gentle mobility, breathing.'], ['Local hosts', 'Cooks, musicians and artisans of the island, introduced with their permission.']],
+    cta: 'Be informed about the team', img: 'panigiri', alt: 'Residents and visitors dancing in a circle at a village festival' },
+  who: { h: 'Who it’s for.', lead: 'For those who want to live more intentionally.',
+    items: [['The longevity-curious', 'Nutrition, movement, habits: understand before applying.'], ['Busy professionals', 'A real pause, with practices that are useful on return.'], ['Wellness travellers', 'An authentic alternative to conventional relaxation holidays.'], ['Cultural explorers', 'Myths, music, food and encounters on a singular island.'], ['Couples', 'Learn and share together, quality time.'], ['Solo travellers', 'A welcoming small group, connections that form naturally.']] },
+  faq: { h: 'Your questions.', facts: faqFacts.en,
+    items: [['What fitness level is required?', 'No particular level is required. Activities are designed to be adaptable. Details are given in the programme.'], ['Can I come on my own?', 'Yes. The small-group format encourages meetings, and everyone keeps personal time.'], ['What about dietary requirements?', 'Tell us your needs when you request the programme. We review them with you before any booking.'], ['Are relaxation or spiritual practices mandatory?', 'No. Any symbolic or contemplative practice is optional and explained in advance.'], ['Is this a medical stay?', 'No. IKARIA is an educational and cultural experience. It does not replace medical advice or follow-up.'], ['What are the price and cancellation terms?', 'They are clearly stated in the programme, before any commitment.']],
+    cta: 'Get the programme', alt1: 'Ikaria bay at dawn seen from the hillside', alt2: 'Messakti beach at sunset' },
+  contact: { id: 'contact', h: 'Book your place.', p: 'No commitment: we reply personally, with the confirmed programme.',
+    first: 'First name', email: 'E-mail', who: 'I am mostly', whoOpts: ['I prefer not to say', 'Longevity-curious', 'Professional seeking a pause', 'Wellness traveller', 'Cultural explorer', 'Travelling as a couple', 'Travelling solo'],
+    msg: 'A word for us (optional)', consent: 'I agree to be contacted about IKARIA. My data is used for that only.', send: 'Book my place',
+    err: 'Please enter your first name, a valid e-mail and accept to be contacted.', ok: 'Your mail app is opening. Just press send.', subj: 'IKARIA programme request', alt: 'Turquoise water and dark cliffs on Ikaria at dusk' },
+  sound: { label: 'Listen to Ikaria', pause: 'Pause', play: 'Play', mute: 'Mute', unmute: 'Unmute', chapters: 'Dawn|The Aegean Sea|The spirit of Apollo|Traditions|Dusk', chapterLabel: 'Sound chapters',
+    note: 'Original soundscape, generated in your browser. Off by default.', close: 'Close' },
+  footer: { cols: [['Journey', ['The experience|#experience', 'Ikaria, the story|#histoire', 'Longevity|#longevite', 'Harmony|#harmonie']], ['Stay', ['The programme|#programme', 'Your guides|#accompagnateurs', 'Questions|#faq']], ['Languages', ['Français|__OTHER__', 'English']], ['Contact', ['Book my place|#contact']]],
+    legal: 'IKARIA is an educational and cultural experience. It is neither a religious experience, nor a medical treatment, nor a promise to extend lifespan. Myths are presented as such.', pictures: 'Photographs', copy: '© 2026 IKARIA · The Art of Living Longer.' }
 };
