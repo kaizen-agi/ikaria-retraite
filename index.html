@@ -26,11 +26,11 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="nav" id="nav">
-  <a class="wm" href="#top" aria-label="IKARIA"><b>IKARIA</b><span>Longevity retreat</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="Navigation principale"><a href="#experience">L'expérience</a><a href="#histoire">Ikaria, l'histoire</a><a href="#longevite">La longévité</a><a href="#harmonie">L'harmonie</a><a href="#programme">Le programme</a><a href="#accompagnateurs">Vos accompagnateurs</a></nav>
+  <a class="wm" href="#top" aria-label="IKARIA"><b>Ikaria</b><span>Longevity retreat</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Navigation principale"><div class="menu-list"><a href="#experience">L'expérience</a><a href="#histoire">Ikaria, l'histoire</a><a href="#longevite">La longévité</a><a href="#harmonie">L'harmonie</a><a href="#programme">Le programme</a><a href="#accompagnateurs">Vos accompagnateurs</a></div><img class="menu-pic" src="assets/img/messakti-sunset.jpg" alt="" width="1920" height="1437" loading="lazy" decoding="async"></nav>
   <a class="nav-cta" href="#contact">Réserver ma place</a>
   <a class="nav-lang" href="en/" hreflang="en" lang="en">EN</a>
-  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" data-open="Menu" data-close="Fermer">Menu</button>
 </header>
 
 <main id="contenu">
@@ -141,49 +141,39 @@
 </section>
 
 <section class="pillars" id="longevite" aria-labelledby="pil-h">
-  <div class="split">
-    <div class="pil-head">
-      <h2 id="pil-h" class="rv">La longévité.</h2>
-      <p class="lead rv">Et si elle commençait dans nos habitudes ?</p>
-    </div>
-    <div class="rows">
-      <article class="row rv">
-        <div class="row-text">
-          <h3>Le mouvement</h3>
-          <p><strong>Vous vivrez</strong> des marches, de la mobilité douce et des activités en plein air, adaptées à chacun.</p>
-          <p><strong>Vous découvrirez</strong> comment le mouvement s'intègre naturellement à la journée.</p>
-          <p><strong>Vous pourrez retenir</strong> une routine simple, réaliste, à reproduire chez vous.</p>
-        </div>
-        <div class="row-img" style="width:240px;aspect-ratio:4/5"><img class="ph" src="assets/img/ikaria-coast.jpg" width="1920" height="1440" alt="Falaise de granite clair au bord d'une eau turquoise à Ikaria" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
-      </article>
-      <article class="row rv">
-        <div class="row-text">
-          <h3>L'alimentation</h3>
-          <p><strong>Vous vivrez</strong> des repas de cuisine méditerranéenne locale, partagés à table.</p>
-          <p><strong>Vous découvrirez</strong> les produits, les gestes et les saisons qui composent l'assiette.</p>
-          <p><strong>Vous pourrez retenir</strong> des repères simples pour mieux composer vos repas.</p>
-        </div>
-        <div class="row-img" style="width:320px;aspect-ratio:3/2"><img class="ph" src="assets/img/village-salad.jpg" width="1023" height="685" alt="Salade grecque de tomate, concombre et feta dans un bol émaillé" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-      </article>
-      <article class="row rv">
-        <div class="row-text">
-          <h3>Le lien humain</h3>
-          <p><strong>Vous vivrez</strong> des rencontres avec des habitants, de la musique, des tables partagées.</p>
-          <p><strong>Vous découvrirez</strong> la place de la communauté dans le quotidien insulaire.</p>
-          <p><strong>Vous pourrez retenir</strong> des façons de cultiver vos relations au quotidien.</p>
-        </div>
-        <div class="row-img" style="width:190px;aspect-ratio:1/1"><img class="ph" src="assets/img/panigiri.jpg" width="1024" height="680" alt="Habitants et visiteurs dansant en cercle lors d'une fête de village" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
-      </article>
-      <article class="row rv">
-        <div class="row-text">
-          <h3>Le sens</h3>
-          <p><strong>Vous vivrez</strong> des temps de pause, d'écoute et d'introspection guidée, toujours facultatifs.</p>
-          <p><strong>Vous découvrirez</strong> ce qui compte vraiment pour vous, à votre rythme.</p>
-          <p><strong>Vous pourrez retenir</strong> quelques priorités, formulées avec vos mots.</p>
-        </div>
-        <div class="row-img" style="width:260px;aspect-ratio:4/5"><img class="ph" src="assets/img/olive-trees.jpg" width="1920" height="1440" alt="Trois oliviers dans une prairie verte, montagnes dans la brume" loading="lazy" decoding="async" style="object-position:55% 60%"></div>
-      </article>
-    </div>
+  <div class="pil-intro">
+    <h2 id="pil-h" class="rv">La longévité.</h2>
+    <p class="lead rv">Et si elle commençait dans nos habitudes ?</p>
+  </div>
+  <div class="panels">
+    <article class="panel">
+      <img class="panel-img" src="assets/img/ikaria-coast.jpg" width="1920" height="1440" alt="Falaise de granite clair au bord d'une eau turquoise à Ikaria" loading="lazy" decoding="async" style="object-position:50% 60%">
+      <div class="panel-text">
+        <h3 class="rv">Le mouvement</h3>
+        <p class="rv"><strong>Vous vivrez</strong> des marches, de la mobilité douce et des activités en plein air, adaptées à chacun.</p><p class="rv"><strong>Vous découvrirez</strong> comment le mouvement s'intègre naturellement à la journée.</p><p class="rv"><strong>Vous pourrez retenir</strong> une routine simple, réaliste, à reproduire chez vous.</p>
+      </div>
+    </article>
+    <article class="panel">
+      <img class="panel-img" src="assets/img/kampos.jpg" width="1920" height="1280" alt="Longue table festive éclairée la nuit devant une chapelle de pierre blanche à Kampos, Ikaria" loading="lazy" decoding="async" style="object-position:50% 55%">
+      <div class="panel-text">
+        <h3 class="rv">L'alimentation</h3>
+        <p class="rv"><strong>Vous vivrez</strong> des repas de cuisine méditerranéenne locale, partagés à table.</p><p class="rv"><strong>Vous découvrirez</strong> les produits, les gestes et les saisons qui composent l'assiette.</p><p class="rv"><strong>Vous pourrez retenir</strong> des repères simples pour mieux composer vos repas.</p>
+      </div>
+    </article>
+    <article class="panel">
+      <img class="panel-img" src="assets/img/lagkada-festival.jpg" width="1920" height="1082" alt="Habitants et visiteurs dansant serrés lors d’un festival à Lagkada, Ikaria" loading="lazy" decoding="async" style="object-position:50% 40%">
+      <div class="panel-text">
+        <h3 class="rv">Le lien humain</h3>
+        <p class="rv"><strong>Vous vivrez</strong> des rencontres avec des habitants, de la musique, des tables partagées.</p><p class="rv"><strong>Vous découvrirez</strong> la place de la communauté dans le quotidien insulaire.</p><p class="rv"><strong>Vous pourrez retenir</strong> des façons de cultiver vos relations au quotidien.</p>
+      </div>
+    </article>
+    <article class="panel">
+      <img class="panel-img" src="assets/img/messakti-sunset.jpg" width="1920" height="1437" alt="Plage de Messakti au coucher du soleil" loading="lazy" decoding="async" style="object-position:50% 60%">
+      <div class="panel-text">
+        <h3 class="rv">Le sens</h3>
+        <p class="rv"><strong>Vous vivrez</strong> des temps de pause, d'écoute et d'introspection guidée, toujours facultatifs.</p><p class="rv"><strong>Vous découvrirez</strong> ce qui compte vraiment pour vous, à votre rythme.</p><p class="rv"><strong>Vous pourrez retenir</strong> quelques priorités, formulées avec vos mots.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -384,7 +374,7 @@
   <div class="foot-bottom">
     <p class="wordmark" aria-hidden="true">IKARIA</p>
     <p class="legal">IKARIA est une expérience éducative et culturelle. Elle ne constitue ni une expérience religieuse, ni un traitement médical, ni une promesse d'allonger la durée de vie. Les mythes sont présentés comme tels.</p>
-    <p class="legal credits">Photographies : <a href="https://commons.wikimedia.org/w/index.php?curid=109567657">“Panorama view of Messakti beach sunset in Ikaria island, Greece”</a> Leeturtle, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=109647774">“Nas beach - Kato Raches, Ikaria”</a> Leeturtle, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=114577113">“Kerame, Evdilos, Ikaria”</a> Ikarian Woman, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=115222301">“Ikaria P8281330”</a> Kostas Limitsios, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=35950420">“SeychellesMagganitis”</a> ΖῷονΠολιτικόν, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=145923217">“Ikaria's Summer Revelry”</a> Chrysadthi, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://www.flickr.com/photos/52689859@N06/28430700914">“DSC_1182”</a> gio.pan, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · <a href="https://www.flickr.com/photos/58545726@N02/6947098067">“Horiatiki Salata (Tomato &amp; Cucumber Village Salad)”</a> cookbookman17, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=15387210">“Three Solitary Olive Trees”</a> George Tekmenidis, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=19743744">“Ikaria-Karavostamo-img07683”</a> ArishG, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=190326653">“Statue of Icarus (Nikos Ikaris, 1980) and surrounding breakwater, Agios Kirykos, Ikaria, Greece julesvernex2”</a> Jules Verne Times Two, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=4600418">“Apollo Kitharoidos Antikensammlung Berlin 2”</a> Matt Mechtley, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=145923218">“Lagkada Festival”</a> Chrysadthi, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_the_traditional_music_ensemble_of_Simon_Karas.jpg">“Photograph of the traditional music ensemble of Simon Karas”</a> Unknown author Unknown author, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=71979236">“DSC 3510 athens Bouzouki player street july 2018”</a> Rakoon, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a> · <a href="https://commons.wikimedia.org/w/index.php?curid=114942131">“Kampos, Ikaria, Icaria, Greece -5”</a> adamansel52, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
+    <p class="legal credits">Photographies : <a href="https://commons.wikimedia.org/w/index.php?curid=109567657">“Panorama view of Messakti beach sunset in Ikaria island, Greece”</a> Leeturtle, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=109647774">“Nas beach - Kato Raches, Ikaria”</a> Leeturtle, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=114577113">“Kerame, Evdilos, Ikaria”</a> Ikarian Woman, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=115222301">“Ikaria P8281330”</a> Kostas Limitsios, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=35950420">“SeychellesMagganitis”</a> ΖῷονΠολιτικόν, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=145923217">“Ikaria's Summer Revelry”</a> Chrysadthi, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://www.flickr.com/photos/58545726@N02/6947098067">“Horiatiki Salata (Tomato &amp; Cucumber Village Salad)”</a> cookbookman17, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=15387210">“Three Solitary Olive Trees”</a> George Tekmenidis, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=19743744">“Ikaria-Karavostamo-img07683”</a> ArishG, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=190326653">“Statue of Icarus (Nikos Ikaris, 1980) and surrounding breakwater, Agios Kirykos, Ikaria, Greece julesvernex2”</a> Jules Verne Times Two, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=4600418">“Apollo Kitharoidos Antikensammlung Berlin 2”</a> Matt Mechtley, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=145923218">“Lagkada Festival”</a> Chrysadthi, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Photograph_of_the_traditional_music_ensemble_of_Simon_Karas.jpg">“Photograph of the traditional music ensemble of Simon Karas”</a> Unknown author Unknown author, <a href="https://creativecommons.org/publicdomain/mark/1.0/">public domain</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=71979236">“DSC 3510 athens Bouzouki player street july 2018”</a> Rakoon, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=114942131">“Kampos, Ikaria, Icaria, Greece -5”</a> adamansel52, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p>
     <p class="legal">© 2026 IKARIA · The Art of Living Longer.</p>
   </div>
 </footer>

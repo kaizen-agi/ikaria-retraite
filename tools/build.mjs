@@ -37,13 +37,13 @@ function page(c) {
       </article>`).join('');
 
   const pillars = c.pillars.items.map(p => `
-      <article class="row rv">
-        <div class="row-text">
-          <h3>${p.t}</h3>
-          ${p.lines.map(([a, b]) => `<p><strong>${a}</strong> ${b}</p>`).join('\n          ')}
-        </div>
-        <div class="row-img" style="width:${p.w}px;aspect-ratio:${p.ratio}">${img(c, p.img, p.alt, { pos: p.pos, cls: 'ph' })}</div>
-      </article>`).join('');
+    <article class="panel">
+      ${img(c, p.img, p.alt, { pos: p.pos, cls: 'panel-img', lazy: true })}
+      <div class="panel-text">
+        <h3 class="rv">${p.t}</h3>
+        ${p.lines.map(([a, b]) => `<p class="rv"><strong>${a}</strong> ${b}</p>`).join('')}
+      </div>
+    </article>`).join('');
 
   const exps = c.exps.items.map(([t, d, im, alt, pos], i) => {
     const dd = dims[im]; used.add(im);
@@ -109,11 +109,11 @@ function page(c) {
 <a class="skip" href="#contenu">${c.skip}</a>
 
 <header class="nav" id="nav">
-  <a class="wm" href="#top" aria-label="IKARIA"><b>IKARIA</b><span>${c.nav.sub}</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="${c.navLabel}">${navLinks}</nav>
+  <a class="wm" href="#top" aria-label="IKARIA"><b>Ikaria</b><span>${c.nav.sub}</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="${c.navLabel}"><div class="menu-list">${navLinks}</div><img class="menu-pic" src="${c.base}assets/img/messakti-sunset.jpg" alt="" width="1920" height="1437" loading="lazy" decoding="async"></nav>
   <a class="nav-cta" href="#contact">${c.nav.cta}</a>
   <a class="nav-lang" href="${c.other}" hreflang="${other}" lang="${other}">${c.otherLabel}</a>
-  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links">${c.menu}</button>
+  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" data-open="${c.menu}" data-close="${c.menuClose}">${c.menu}</button>
 </header>
 
 <main id="contenu">
@@ -171,13 +171,11 @@ function page(c) {
 </section>
 
 <section class="pillars" id="${c.pillars.id}" aria-labelledby="pil-h">
-  <div class="split">
-    <div class="pil-head">
-      <h2 id="pil-h" class="rv">${c.pillars.h}</h2>
-      <p class="lead rv">${c.pillars.lead}</p>
-    </div>
-    <div class="rows">${pillars}
-    </div>
+  <div class="pil-intro">
+    <h2 id="pil-h" class="rv">${c.pillars.h}</h2>
+    <p class="lead rv">${c.pillars.lead}</p>
+  </div>
+  <div class="panels">${pillars}
   </div>
 </section>
 
@@ -353,7 +351,7 @@ function page(c) {
 </html>
 `;
   const credHtml = credits.filter(d => used.has(d.file.split('/').pop().replace('.jpg', '')))
-    .map(d => `<a href="${d.page}">“${esc(d.title)}”</a> ${d.creator}, <a href="${d.licenseUrl}">${d.license}</a>`).join(' · ');
+    .map(d => `<a href="${d.page}">“${esc(d.title)}”</a> ${d.creator}, <a href="${d.licenseUrl}">${d.license}</a>`).join('; ');
   return html.replace('CREDITS', credHtml);
 }
 

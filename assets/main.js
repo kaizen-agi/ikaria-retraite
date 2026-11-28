@@ -7,12 +7,16 @@
   // ---- Barre de navigation : pleine après le hero, menu mobile
   var nav = $('#nav'), hero = $('#top'), heroImg = $('.hero-img');
   var menuBtn = $('.nav-menu');
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? menuBtn.dataset.close : menuBtn.dataset.open;
+  }
   if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    $$('#nav-links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }); });
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+    $$('#nav-links a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   }
 
   // ---- Entrées au défilement : décalées par parent, une seule fois.
