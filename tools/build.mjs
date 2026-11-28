@@ -96,11 +96,11 @@ function page(c) {
 <meta property="og:description" content="${c.ogDesc}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kaizen-agi.github.io/ikaria-retraite/assets/img/nas-beach.jpg">
-<meta name="theme-color" content="#173B4A">
+<meta name="theme-color" content="#0E4560">
 <link rel="icon" href="${c.base}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="${c.base}assets/img/nas-beach.jpg">
 <link rel="stylesheet" href="${c.base}assets/style.css">
 <script>document.documentElement.classList.add('js')</script>
@@ -216,6 +216,11 @@ function page(c) {
   </div>
 </section>
 
+<section class="films" id="${c.films.id}" aria-labelledby="films-h">
+  <div class="films-head"><h2 id="films-h" class="rv">${c.films.h}</h2><p class="lead rv">${c.films.lead}</p></div>
+  <ul class="films-row">${c.films.items.map(([n, cap]) => `<li class="rv"><video muted loop playsinline preload="none" poster="${c.base}assets/video/${n}.jpg" data-src="${c.base}assets/video/${n}.mp4" aria-label="${cap}"></video><p>${cap}</p></li>`).join('')}</ul>
+</section>
+
 <section class="exps" aria-labelledby="exp-h">
   <div class="exps-head">
     <h2 id="exp-h" class="rv">${c.exps.h}</h2>
@@ -259,7 +264,7 @@ function page(c) {
     <div class="guides-text">
       <h2 id="guides-h" class="rv">${c.guides.h}</h2>
       <p class="lead rv">${c.guides.p}</p>
-      <a class="btn rv" href="#contact">${c.guides.cta}</a>
+      <a class="btn rv" href="${c.guides.url}" rel="noopener" target="_blank">${c.guides.cta}</a>
     </div>
     <ul class="roles">${roles}</ul>
   </div>

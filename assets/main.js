@@ -63,7 +63,7 @@
 
   // ---- Journée, de l'aube au soir : la couleur et la scène suivent le défilement
   var day = $('.day'), dayStage = $('.day-stage');
-  var stops = [[234, 223, 209], [219, 230, 233], [231, 217, 195], [23, 59, 74]]; // aube, midi, après-midi, soir (palette IKARIA)
+  var stops = [[243, 232, 208], [214, 232, 240], [240, 226, 196], [14, 69, 96]]; // aube, midi, après-midi, soir (palette IKARIA)
   var phases = $$('.phase'), dayImgs = $$('.day-img');
   function mix(a, b, t) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }); }
   function dayUpdate() {
@@ -73,7 +73,7 @@
     var f = p * 3, i = Math.min(2, Math.floor(f)), c = mix(stops[i], stops[i + 1], f - i);
     day.style.setProperty('--day-bg', 'rgb(' + c.join(',') + ')');
     var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]);
-    day.style.setProperty('--day-ink', lum < 120 ? '#F7F5EF' : '#171A18');
+    day.style.setProperty('--day-ink', lum < 120 ? '#F8F1E1' : '#112530');
     var idx = Math.min(3, Math.floor(p * 4));
     phases.forEach(function (el, k) { el.classList.toggle('on', k === idx); });
     dayImgs.forEach(function (el, k) { el.classList.toggle('on', k === idx); });
@@ -124,6 +124,19 @@
     sunEl.innerHTML = L.now.replace('{t}', t) + ' ' + tail;
   }
   tick(); setInterval(tick, 30000);
+
+  // ---- Films : chargés et lus seulement à l'écran, muets, en boucle ; image fixe si mouvement réduit
+  var vids = $$('.films video');
+  if ('IntersectionObserver' in window && !reduce) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
 
   // ---- Formulaire : ouvre la messagerie (site statique, sans serveur)
   // TODO : remplacer CONTACT_EMAIL par l'adresse réelle ou brancher un endpoint.
