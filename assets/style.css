@@ -408,7 +408,7 @@ body.menu-open{overflow:clip}
 .exp-frame img{width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease),transform .9s var(--ease)}
 .js .exp-frame img.swap{opacity:0;transform:scale(1.04)}
 .exp-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,color-mix(in srgb,var(--night) 78%,transparent),color-mix(in srgb,var(--night) 10%,transparent) 65%),linear-gradient(to top,color-mix(in srgb,var(--night) 70%,transparent),color-mix(in srgb,var(--night) 0%,transparent) 40%)}
-.exps-head,.exps-grid,.exps-note{position:relative;z-index:2}
+.exps-head,.exp-list,.exps-note{position:relative;z-index:2}
 .exps-head{display:grid;gap:14px;justify-items:start}
 .exps-head h2{max-width:none;font-size:clamp(2.5rem,6vw,6rem)}
 .badge{font-size:var(--step-small);font-weight:500;color:var(--deep);background:var(--bg);padding:.4rem .8rem;width:fit-content}
