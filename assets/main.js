@@ -21,6 +21,7 @@
 
   // ---- Entrées au défilement : décalées par parent, une seule fois.
   // Les éléments très bas dans la page démarrent à demi visibles (jamais cachés).
+  $$('.sec-head, .intro-text, .round-img, .quote-card, .soft-card, .ecard, .pcard, .dtile, .chap, .music, .sheet, .films-row li, .cta-band .visit').forEach(function (el) { el.classList.add('rv'); });
   var els = $$('.rv, .ph');
   var vh = window.innerHeight;
   els.forEach(function (el) {
@@ -62,6 +63,26 @@
       if (reduce) { swap(); return; }
       expImg.classList.add('swap');
       var tmp = new Image(); tmp.onload = tmp.onerror = function () { setTimeout(swap, 120); }; tmp.src = b.dataset.src;
+    });
+  });
+
+  // ---- Piliers : cartes cliquables, détail avec onglets
+  var pcards = $$('.pcard'), pdetails = $$('.pdetail');
+  pcards.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = b.getAttribute('data-p');
+      pcards.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      pdetails.forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-p') === i); });
+    });
+  });
+  pdetails.forEach(function (d) {
+    var tabs = $$('.tab', d), panes = $$('.pane', d);
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var k = t.getAttribute('data-k');
+        tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); });
+        panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-k') === k); });
+      });
     });
   });
 
