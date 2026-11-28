@@ -266,8 +266,8 @@ function page(t) {
 }
 
 // v3 : même page, avec l'en-tête plein écran (vidéo, marque, titre sur deux lignes, navigation en pilules)
-function page3(t0) {
-  const t = { ...t0, base: '../' + t0.base, root: 'https://kaizen-agi.github.io/ikaria-retraite/v3/' + (t0.lang === 'en' ? 'en/' : '') };
+function page3(t0, main = false) {
+  const t = main ? t0 : { ...t0, base: '../' + t0.base, root: 'https://kaizen-agi.github.io/ikaria-retraite/v2/' + (t0.lang === 'en' ? 'en/' : '') };
   const B = t.base;
   const pills = (cls) => t.links.map((l, i) => {
     const id = ['experience', 'journee', 'lieux', 'reserver'][i];
@@ -299,10 +299,16 @@ function page3(t0) {
   return h;
 }
 
-writeFileSync(join(root, 'index.html'), page(T.fr));
+// Site principal = v3 (en-tête vidéo). La v2 reste consultable sous /v2/.
+const redirect = (to) => `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="https://kaizen-agi.github.io/ikaria-retraite/"><meta name="robots" content="noindex"><title>IKARIA</title></head><body><a href="${to}">IKARIA</a></body></html>`;
 mkdirSync(join(root, 'en'), { recursive: true });
-writeFileSync(join(root, 'en/index.html'), page(T.en));
+mkdirSync(join(root, 'v2/en'), { recursive: true });
 mkdirSync(join(root, 'v3/en'), { recursive: true });
-writeFileSync(join(root, 'v3/index.html'), page3(T.fr));
-writeFileSync(join(root, 'v3/en/index.html'), page3(T.en));
-console.log('built v2 (index.html, en/index.html) and v3 (v3/index.html, v3/en/index.html)');
+writeFileSync(join(root, 'index.html'), page3(T.fr, true));
+writeFileSync(join(root, 'en/index.html'), page3(T.en, true));
+const noidx = h => h.replace('</head>', '<meta name="robots" content="noindex">\n</head>');
+writeFileSync(join(root, 'v2/index.html'), noidx(page(Object.assign({}, T.fr, { base: '../', root: 'https://kaizen-agi.github.io/ikaria-retraite/v2/' }))));
+writeFileSync(join(root, 'v2/en/index.html'), noidx(page(Object.assign({}, T.en, { base: '../../', root: 'https://kaizen-agi.github.io/ikaria-retraite/v2/en/' }))));
+writeFileSync(join(root, 'v3/index.html'), redirect('../'));
+writeFileSync(join(root, 'v3/en/index.html'), redirect('../../en/'));
+console.log('built: main = v3 hero (index.html, en/index.html); v2 under /v2/; /v3/ redirects');

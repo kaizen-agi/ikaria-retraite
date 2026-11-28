@@ -18,14 +18,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../assets/img/nas-beach.jpg">
 <link rel="stylesheet" href="../assets/v2.css">
 <script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v3-hero.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar" id="bar">
+<header class="bar late" id="bar">
   <a class="wm" href="#top" aria-label="IKARIA">IKARIA</a>
   <nav class="links" id="links" aria-label="Main navigation">
     <a href="#experience"><span>01</span> The experience</a>
@@ -40,20 +42,21 @@
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="layer l-back" data-speed="0.18"><img src="../assets/img/nas-beach.jpg" width="1920" height="1437" alt="Ikaria cove at sunset, Aegean Sea, dark cliffs and turquoise waves" fetchpriority="high"></div>
-  <div class="haze h1" data-speed="0.32" aria-hidden="true"></div>
-  <div class="haze h2" data-speed="0.5" aria-hidden="true"></div>
-  <div class="hero-copy">
-    <p class="cap-top">Above the noise, the Aegean.</p>
-    <h1><span>The Art of</span> <span>Living Longer.</span></h1>
-    <p class="hero-sub">A small-group immersion on the Greek island of Ikaria, where ancient wisdom meets modern longevity science.</p>
-    <div class="actions">
-      <a class="btn btn-gold" href="#reserver">Book my place</a>
-      <a class="btn btn-line" href="#experience">Discover</a>
+<section class="h3" id="top">
+  <video class="h3-video" src="../assets/video/hero-ikaria.mp4" poster="../assets/video/hero-ikaria.jpg" autoplay muted loop playsinline preload="auto" aria-label="Ikaria cove at sunset, Aegean Sea, dark cliffs and turquoise waves"></video>
+  <div class="h3-layer">
+    <div class="h3-col">
+      <div class="h3-rv"><a class="h3-brand" href="#top">IKARIA</a></div>
+      <h1 class="h3-h1"><div class="h3-rv" style="--dl:200ms"><span class="ln">THE ART OF</span></div><div class="h3-rv" style="--dl:320ms"><span class="ln">LIVING LONGER.</span></div></h1>
+      <nav class="h3-nav" aria-label="Main navigation"><ul><li><div class="h3-rv" style="--dl:480ms"><a class="h3-pill" href="#experience"><span class="h3-fill"></span><span class="h3-lab"><span>The experience</span><span aria-hidden="true">The experience</span></span></a></div></li><li><div class="h3-rv" style="--dl:570ms"><a class="h3-pill" href="#journee"><span class="h3-fill"></span><span class="h3-lab"><span>The day</span><span aria-hidden="true">The day</span></span></a></div></li><li><div class="h3-rv" style="--dl:660ms"><a class="h3-pill" href="#lieux"><span class="h3-fill"></span><span class="h3-lab"><span>The places</span><span aria-hidden="true">The places</span></span></a></div></li><li><div class="h3-rv" style="--dl:750ms"><a class="h3-pill" href="#reserver"><span class="h3-fill"></span><span class="h3-lab"><span>Book</span><span aria-hidden="true">Book</span></span></a></div></li></ul></nav>
     </div>
   </div>
-  <a class="cue" href="#experience"><span>Scroll</span><i aria-hidden="true"></i></a>
+  <div class="h3-wash" aria-hidden="true"></div>
+  <div class="h3-mob">
+    <div class="h3-rv"><a class="h3-brand" href="#top">IKARIA</a></div>
+    <p class="h3-h1" role="presentation"><div class="h3-rv" style="--dl:200ms"><span class="ln">THE ART OF</span></div><div class="h3-rv" style="--dl:320ms"><span class="ln">LIVING LONGER.</span></div></p>
+    <nav aria-label="Main navigation"><ul><li><div class="h3-rv"><a class="h3-pill" href="#experience"><span class="h3-fill"></span><span class="h3-lab"><span>The experience</span><span aria-hidden="true">The experience</span></span></a></div></li><li><div class="h3-rv"><a class="h3-pill" href="#journee"><span class="h3-fill"></span><span class="h3-lab"><span>The day</span><span aria-hidden="true">The day</span></span></a></div></li><li><div class="h3-rv"><a class="h3-pill" href="#lieux"><span class="h3-fill"></span><span class="h3-lab"><span>The places</span><span aria-hidden="true">The places</span></span></a></div></li><li><div class="h3-rv"><a class="h3-pill" href="#reserver"><span class="h3-fill"></span><span class="h3-lab"><span>Book</span><span aria-hidden="true">Book</span></span></a></div></li></ul></nav>
+  </div>
 </section>
 
 <section class="about" id="experience" aria-labelledby="about-h">
@@ -182,6 +185,7 @@
 
 <script>window.IKARIA={"lang":"en","locale":"en-GB","live":{"now":"On Ikaria it is {t}.","set":"Sunset in {d}.","rise":"Sunrise in {d}.","h":"h","min":"min"}}</script>
 <script src="../assets/v2.js" defer></script>
+<script src="../assets/v3-hero.js" defer></script>
 <script src="../assets/sound.js" defer></script>
 </body>
 </html>

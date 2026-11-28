@@ -18,14 +18,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/nas-beach.jpg">
 <link rel="stylesheet" href="assets/v2.css">
 <script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v3-hero.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
-<header class="bar" id="bar">
+<header class="bar late" id="bar">
   <a class="wm" href="#top" aria-label="IKARIA">IKARIA</a>
   <nav class="links" id="links" aria-label="Navigation principale">
     <a href="#experience"><span>01</span> L'expérience</a>
@@ -40,20 +42,21 @@
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="layer l-back" data-speed="0.18"><img src="assets/img/nas-beach.jpg" width="1920" height="1437" alt="Crique d'Ikaria au coucher du soleil, mer Égée, falaises sombres et vagues turquoise" fetchpriority="high"></div>
-  <div class="haze h1" data-speed="0.32" aria-hidden="true"></div>
-  <div class="haze h2" data-speed="0.5" aria-hidden="true"></div>
-  <div class="hero-copy">
-    <p class="cap-top">Au-dessus du bruit, la mer Égée.</p>
-    <h1><span>The Art of</span> <span>Living Longer.</span></h1>
-    <p class="hero-sub">Une immersion en petit groupe sur l'île grecque d'Ikaria, entre sagesse antique et science de la longévité.</p>
-    <div class="actions">
-      <a class="btn btn-gold" href="#reserver">Réserver ma place</a>
-      <a class="btn btn-line" href="#experience">Découvrir</a>
+<section class="h3" id="top">
+  <video class="h3-video" src="assets/video/hero-ikaria.mp4" poster="assets/video/hero-ikaria.jpg" autoplay muted loop playsinline preload="auto" aria-label="Crique d'Ikaria au coucher du soleil, mer Égée, falaises sombres et vagues turquoise"></video>
+  <div class="h3-layer">
+    <div class="h3-col">
+      <div class="h3-rv"><a class="h3-brand" href="#top">IKARIA</a></div>
+      <h1 class="h3-h1"><div class="h3-rv" style="--dl:200ms"><span class="ln">THE ART OF</span></div><div class="h3-rv" style="--dl:320ms"><span class="ln">LIVING LONGER.</span></div></h1>
+      <nav class="h3-nav" aria-label="Navigation principale"><ul><li><div class="h3-rv" style="--dl:480ms"><a class="h3-pill" href="#experience"><span class="h3-fill"></span><span class="h3-lab"><span>L'expérience</span><span aria-hidden="true">L'expérience</span></span></a></div></li><li><div class="h3-rv" style="--dl:570ms"><a class="h3-pill" href="#journee"><span class="h3-fill"></span><span class="h3-lab"><span>La journée</span><span aria-hidden="true">La journée</span></span></a></div></li><li><div class="h3-rv" style="--dl:660ms"><a class="h3-pill" href="#lieux"><span class="h3-fill"></span><span class="h3-lab"><span>Les lieux</span><span aria-hidden="true">Les lieux</span></span></a></div></li><li><div class="h3-rv" style="--dl:750ms"><a class="h3-pill" href="#reserver"><span class="h3-fill"></span><span class="h3-lab"><span>Réserver</span><span aria-hidden="true">Réserver</span></span></a></div></li></ul></nav>
     </div>
   </div>
-  <a class="cue" href="#experience"><span>Faire défiler</span><i aria-hidden="true"></i></a>
+  <div class="h3-wash" aria-hidden="true"></div>
+  <div class="h3-mob">
+    <div class="h3-rv"><a class="h3-brand" href="#top">IKARIA</a></div>
+    <p class="h3-h1" role="presentation"><div class="h3-rv" style="--dl:200ms"><span class="ln">THE ART OF</span></div><div class="h3-rv" style="--dl:320ms"><span class="ln">LIVING LONGER.</span></div></p>
+    <nav aria-label="Navigation principale"><ul><li><div class="h3-rv"><a class="h3-pill" href="#experience"><span class="h3-fill"></span><span class="h3-lab"><span>L'expérience</span><span aria-hidden="true">L'expérience</span></span></a></div></li><li><div class="h3-rv"><a class="h3-pill" href="#journee"><span class="h3-fill"></span><span class="h3-lab"><span>La journée</span><span aria-hidden="true">La journée</span></span></a></div></li><li><div class="h3-rv"><a class="h3-pill" href="#lieux"><span class="h3-fill"></span><span class="h3-lab"><span>Les lieux</span><span aria-hidden="true">Les lieux</span></span></a></div></li><li><div class="h3-rv"><a class="h3-pill" href="#reserver"><span class="h3-fill"></span><span class="h3-lab"><span>Réserver</span><span aria-hidden="true">Réserver</span></span></a></div></li></ul></nav>
+  </div>
 </section>
 
 <section class="about" id="experience" aria-labelledby="about-h">
@@ -182,6 +185,7 @@
 
 <script>window.IKARIA={"lang":"fr","locale":"fr-FR","live":{"now":"À Ikaria, il est {t}.","set":"Coucher du soleil dans {d}.","rise":"Lever du soleil dans {d}.","h":"h","min":"min"}}</script>
 <script src="assets/v2.js" defer></script>
+<script src="assets/v3-hero.js" defer></script>
 <script src="assets/sound.js" defer></script>
 </body>
 </html>
