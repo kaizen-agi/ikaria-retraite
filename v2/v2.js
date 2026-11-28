@@ -1,0 +1,89 @@
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Barre : fond au défilement, menu mobile
+  var bar = $('#bar'), burger = $('.burger');
+  burger.addEventListener('click', function () {
+    var o = bar.classList.toggle('open'); burger.setAttribute('aria-expanded', String(o));
+  });
+  $$('#links a').forEach(function (a) { a.addEventListener('click', function () { bar.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }); });
+
+  // Hero : couches à vitesses différentes
+  var hero = $('#top'), layers = $$('[data-speed]');
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var y = window.scrollY;
+      bar.classList.toggle('solid', y > 40);
+      if (!reduce && y < hero.offsetHeight) layers.forEach(function (l) {
+        l.style.transform = 'translate3d(0,' + (y * parseFloat(l.dataset.speed)).toFixed(1) + 'px,0)';
+      });
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Apparitions, une fois
+  var els = $$('.rv');
+  els.forEach(function (el) {
+    var sibs = $$(':scope > .rv', el.parentElement);
+    el.style.setProperty('--d', Math.min(sibs.indexOf(el), 5) * 90 + 'ms');
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  } else els.forEach(function (el) { el.classList.add('in'); });
+
+  // Vidéos : chargées et lues à l'écran seulement
+  var vids = $$('.reels video');
+  if ('IntersectionObserver' in window && !reduce) {
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+
+  // Horloge d'Ikaria (lever/coucher du soleil calculé)
+  var sunEl = $('#sun'), LAT = 37.61, LON = 26.15, R = Math.PI / 180;
+  function ev(n) {
+    var Js = n - LON / 360, M = (357.5291 + 0.98560028 * Js) % 360;
+    var C = 1.9148 * Math.sin(M * R) + 0.02 * Math.sin(2 * M * R) + 0.0003 * Math.sin(3 * M * R);
+    var L = (M + C + 180 + 102.9372) % 360;
+    var Jt = 2451545.0 + Js + 0.0053 * Math.sin(M * R) - 0.0069 * Math.sin(2 * L * R);
+    var sd = Math.sin(L * R) * Math.sin(23.4397 * R), cd = Math.cos(Math.asin(sd));
+    var cw = (Math.sin(-0.833 * R) - Math.sin(LAT * R) * sd) / (Math.cos(LAT * R) * cd);
+    var w = Math.acos(Math.max(-1, Math.min(1, cw))) / R;
+    return { rise: (Jt - w / 360 - 2440587.5) * 86400000, set: (Jt + w / 360 - 2440587.5) * 86400000 };
+  }
+  function tick() {
+    var now = Date.now(), n0 = Math.round(now / 86400000 + 2440587.5 - 2451545.0), list = [];
+    for (var k = -1; k <= 2; k++) { var e = ev(n0 + k); list.push({ at: e.rise, rise: true }, { at: e.set, rise: false }); }
+    list.sort(function (a, b) { return a.at - b.at; });
+    var nx = list.filter(function (x) { return x.at > now; })[0]; if (!nx) return;
+    var mins = Math.max(1, Math.round((nx.at - now) / 60000)), h = Math.floor(mins / 60), m = mins % 60;
+    var t; try { t = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Athens' }).format(now); } catch (x) { return; }
+    sunEl.textContent = 'À Ikaria, il est ' + t + '. ' + (nx.rise ? 'Lever' : 'Coucher') + ' du soleil dans ' + (h ? h + ' h ' + (m < 10 ? '0' : '') + m : m + ' min') + '.';
+  }
+  tick(); setInterval(tick, 30000);
+
+  // Formulaire : ouvre la messagerie (site statique). TODO : remplacer l'adresse.
+  var CONTACT_EMAIL = 'contact@example.com';
+  var form = $('#form'), status = $('#status');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(form), ok = /^\S+@\S+\.\S+$/.test(d.get('email') || '');
+    if (!d.get('prenom') || !ok || !form.rgpd.checked) { status.textContent = 'Merci de renseigner votre prénom, un e-mail valide et d’accepter.'; return; }
+    var body = 'Prénom: ' + d.get('prenom') + '\nE-mail: ' + d.get('email') + '\nDe: ' + (d.get('depart') || '-') + '\nMessage: ' + (d.get('message') || '-');
+    status.textContent = 'Votre messagerie va s’ouvrir.';
+    window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Demande de place IKARIA') + '&body=' + encodeURIComponent(body);
+  });
+})();
