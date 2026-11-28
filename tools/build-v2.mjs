@@ -79,6 +79,11 @@ const T = {
 
 function page(t) {
   const c = t.lang === 'fr' ? frC : enC;
+  const B0 = t.base;
+  const img = (n, alt, pos) => {
+    const d = credits.find(x => x.file.endsWith('/' + n + '.jpg'));
+    return `<img src="${B0}assets/img/${n}.jpg" width="${d.width}" height="${d.height}" loading="lazy" decoding="async" alt="${a(alt)}" style="object-position:${pos}">`;
+  };
   const used = new Set(['nas-beach', 'messakti-sunset', ...t.places.map(p => p[0])]);
   const cred = credits.filter(d => used.has(d.file.split('/').pop().replace('.jpg', '')))
     .map(d => `<a href="${d.page}">“${esc(d.title)}”</a> ${d.creator}, <a href="${d.licenseUrl}">${d.license}</a>`).join('; ');
@@ -147,11 +152,20 @@ function page(t) {
     <div class="about-head rv">
       <h2 id="about-h">${t.aboutH}</h2>
       <span class="rule" aria-hidden="true"></span>
-      <p>${t.aboutP}</p>
+      <p class="reading" data-reading>${t.aboutP}</p>
     </div>
-    <ol class="feat">${t.feat.map(([h, p], i) => `
-      <li class="rv"><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}
-    </ol>
+    <div class="steps" data-steps>
+      <div class="steps-list">
+        <span class="track" aria-hidden="true"><i class="track-fill"></i></span>
+        <ol>${t.feat.map(([h, p], i) => `
+          <li class="step${i === 0 ? ' on' : ''}" data-i="${i}">
+            <figure class="step-pic">${img(c.pillars.items[i].img, c.pillars.items[i].alt, c.pillars.items[i].pos)}</figure>
+            <span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p>
+          </li>`).join('')}
+        </ol>
+      </div>
+      <div class="stage" aria-hidden="true">${t.feat.map((_, i) => `<span class="stage-img${i === 0 ? ' on' : ''}" data-i="${i}">${img(c.pillars.items[i].img, '', c.pillars.items[i].pos)}</span>`).join('')}</div>
+    </div>
     <p class="note rv">${t.disclaim}</p>
   </div>
 </section>

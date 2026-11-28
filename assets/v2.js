@@ -41,6 +41,45 @@
     els.forEach(function (el) { io.observe(el); });
   } else els.forEach(function (el) { el.classList.add('in'); });
 
+  // Texte lu : les mots s'allument au fil du défilement
+  var rd = $('[data-reading]'), words = [];
+  if (rd) {
+    var full = rd.textContent.trim(), parts = full.split(/\s+/);
+    rd.setAttribute('aria-label', full);
+    rd.textContent = '';
+    parts.forEach(function (w, i) {
+      var sp = document.createElement('span'); sp.className = 'w'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = w;
+      rd.appendChild(sp); if (i < parts.length - 1) rd.appendChild(document.createTextNode(' '));
+      words.push(sp);
+    });
+  }
+  // Étapes : ligne qui grandit, étape active, image synchronisée
+  var steps = $$('.step'), stageImgs = $$('.stage-img'), listEl = $('.steps-list');
+  function sync() {
+    var vh = window.innerHeight;
+    if (rd && words.length) {
+      var r = rd.getBoundingClientRect();
+      var p = reduce ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55 + r.height * 0.4)));
+      var n = Math.round(p * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('lit', i < n); });
+    }
+    if (listEl && steps.length) {
+      var lr = listEl.getBoundingClientRect(), tot = lr.height - vh * 0.4;
+      var pr = Math.min(1, Math.max(0, (vh * 0.5 - lr.top) / Math.max(1, tot)));
+      listEl.style.setProperty('--p', pr.toFixed(3));
+      var best = 0, bd = 1e9;
+      steps.forEach(function (st, i) {
+        var sr = st.getBoundingClientRect(), d = Math.abs(sr.top + sr.height / 2 - vh * 0.5);
+        if (d < bd) { bd = d; best = i; }
+      });
+      steps.forEach(function (st, i) { st.classList.toggle('on', i === best); });
+      stageImgs.forEach(function (im, i) { im.classList.toggle('on', i === best); });
+    }
+  }
+  window.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+
   // Vidéos : chargées et lues à l'écran seulement
   var vids = $$('.reels video');
   if ('IntersectionObserver' in window && !reduce) {
