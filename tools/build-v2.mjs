@@ -265,7 +265,44 @@ function page(t) {
 `;
 }
 
+// v3 : même page, avec l'en-tête plein écran (vidéo, marque, titre sur deux lignes, navigation en pilules)
+function page3(t0) {
+  const t = { ...t0, base: '../' + t0.base, root: 'https://kaizen-agi.github.io/ikaria-retraite/v3/' + (t0.lang === 'en' ? 'en/' : '') };
+  const B = t.base;
+  const pills = (cls) => t.links.map((l, i) => {
+    const id = ['experience', 'journee', 'lieux', 'reserver'][i];
+    return `<li><div class="h3-rv"${cls ? '' : ` style="--dl:${480 + i * 90}ms"`}><a class="h3-pill" href="#${id}"><span class="h3-fill"></span><span class="h3-lab"><span>${l}</span><span aria-hidden="true">${l}</span></span></a></div></li>`;
+  }).join('');
+  const lines = (m) => t.h1.map((l, i) => `<div class="h3-rv" style="--dl:${200 + i * 120}ms"><span class="ln">${l.toUpperCase()}</span></div>`).join('');
+  const hero = `<section class="h3" id="top">
+  <video class="h3-video" src="${B}assets/video/hero-ikaria.mp4" poster="${B}assets/video/hero-ikaria.jpg" autoplay muted loop playsinline preload="auto" aria-label="${a(t.heroAlt)}"></video>
+  <div class="h3-layer">
+    <div class="h3-col">
+      <div class="h3-rv"><a class="h3-brand" href="#top">IKARIA</a></div>
+      <h1 class="h3-h1">${lines()}</h1>
+      <nav class="h3-nav" aria-label="${t.nav}"><ul>${pills()}</ul></nav>
+    </div>
+  </div>
+  <div class="h3-wash" aria-hidden="true"></div>
+  <div class="h3-mob">
+    <div class="h3-rv"><a class="h3-brand" href="#top">IKARIA</a></div>
+    <p class="h3-h1" role="presentation">${lines()}</p>
+    <nav aria-label="${t.nav}"><ul>${pills(true)}</ul></nav>
+  </div>
+</section>`;
+  let h = page(t);
+  h = h.replace(/<section class="hero" id="top">[\s\S]*?<\/section>/, hero);
+  h = h.replace('</head>', `<meta name="robots" content="noindex">\n<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="${B}assets/v3-hero.css">\n</head>`);
+  h = h.replace('<header class="bar" id="bar">', '<header class="bar late" id="bar">');
+  h = h.replace(`<script src="${B}assets/v2.js" defer></script>`, `<script src="${B}assets/v2.js" defer></script>\n<script src="${B}assets/v3-hero.js" defer></script>`);
+  h = h.replace(/<link rel="preload" as="image"[^>]*>\n/, '');
+  return h;
+}
+
 writeFileSync(join(root, 'index.html'), page(T.fr));
 mkdirSync(join(root, 'en'), { recursive: true });
 writeFileSync(join(root, 'en/index.html'), page(T.en));
-console.log('built v2: index.html and en/index.html');
+mkdirSync(join(root, 'v3/en'), { recursive: true });
+writeFileSync(join(root, 'v3/index.html'), page3(T.fr));
+writeFileSync(join(root, 'v3/en/index.html'), page3(T.en));
+console.log('built v2 (index.html, en/index.html) and v3 (v3/index.html, v3/en/index.html)');
