@@ -99,7 +99,7 @@
   var sunEl = $('#sun'), LAT = 37.61, LON = 26.15, RAD = Math.PI / 180;
   function jd(ms) { return ms / 86400000 + 2440587.5; }
   function events(n) {
-    var Js = n + LON / 360, M = (357.5291 + 0.98560028 * Js) % 360;
+    var Js = n - LON / 360, M = (357.5291 + 0.98560028 * Js) % 360;
     var C = 1.9148 * Math.sin(M * RAD) + 0.02 * Math.sin(2 * M * RAD) + 0.0003 * Math.sin(3 * M * RAD);
     var L = (M + C + 180 + 102.9372) % 360;
     var Jt = 2451545.0 + Js + 0.0053 * Math.sin(M * RAD) - 0.0069 * Math.sin(2 * L * RAD);
@@ -114,12 +114,13 @@
   }
   function tick() {
     if (!sunEl || !cfg.live.now) return;
-    var now = Date.now(), n = Math.ceil(jd(now) - 2451545.0 + 0.0008), today = events(n), next = events(n + 1), t;
+    var now = Date.now(), n0 = Math.round(jd(now) - 2451545.0), list = [], t;
+    for (var k = -1; k <= 2; k++) { var e = events(n0 + k); list.push({ at: e.rise, kind: 'rise' }, { at: e.set, kind: 'set' }); }
+    list.sort(function (a, b) { return a.at - b.at; });
+    var nxt = list.filter(function (x) { return x.at > now; })[0];
     try { t = new Intl.DateTimeFormat(cfg.lang === 'fr' ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Athens' }).format(now); } catch (e) { return; }
-    var L = cfg.live, tail;
-    if (now < today.rise) tail = L.rise.replace('{d}', fmtDur(today.rise - now));
-    else if (now < today.set) tail = L.set.replace('{d}', fmtDur(today.set - now));
-    else tail = L.rise.replace('{d}', fmtDur(next.rise - now));
+    if (!nxt) return;
+    var L = cfg.live, tail = (nxt.kind === 'set' ? L.set : L.rise).replace('{d}', fmtDur(nxt.at - now));
     sunEl.innerHTML = L.now.replace('{t}', t) + ' ' + tail;
   }
   tick(); setInterval(tick, 30000);
