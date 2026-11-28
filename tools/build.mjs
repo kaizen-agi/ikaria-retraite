@@ -23,18 +23,15 @@ function page(c) {
   const navLinks = c.nav.links.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
   const arch = c.manifesto.arch.map(([a, b]) => `<li class="rv"><h3>${a}</h3><p>${b}</p></li>`).join('');
 
-  const rail = c.story.chapters.map((ch, i) => `<li><a href="#chap-${i}" data-chap="${i}">${ch.k}</a></li>`).join('');
   const chapters = c.story.chapters.map((ch, i) => `
-      <article class="chap" id="chap-${i}" data-i="${i}">
-        <figure class="chap-fig rv">
-          <div class="chap-img" style="aspect-ratio:${ch.ratio}">${img(c, ch.img, ch.alt, { pos: ch.pos, cls: 'ph' })}</div>
-          <figcaption>${ch.cap}</figcaption>
-        </figure>
-        <div class="chap-text">
-          <h3 class="rv">${ch.k}</h3>
-          <p class="rv"><strong class="lbl">${ch.tag}.</strong> ${ch.t}</p>
-        </div>
-      </article>`).join('');
+    <article class="panel" id="chap-${i}">
+      ${img(c, ch.img, ch.alt, { pos: ch.pos, cls: 'panel-img', lazy: true })}
+      <div class="panel-text">
+        <h3>${ch.k}</h3>
+        <p><strong class="lbl">${ch.tag}.</strong> ${ch.t}</p>
+        <small class="cap">${ch.cap}</small>
+      </div>
+    </article>`).join('');
 
   const pillars = c.pillars.items.map(p => `
     <article class="panel">
@@ -106,6 +103,7 @@ function page(c) {
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="preloader" aria-hidden="true"><span>Ikaria</span></div>
 <a class="skip" href="#contenu">${c.skip}</a>
 
 <header class="nav" id="nav">
@@ -130,15 +128,15 @@ function page(c) {
   </div>
 </section>
 
-<section class="intro" id="experience" aria-labelledby="intro-h">
-  <div class="intro-head">
-    <h2 id="intro-h" class="rv">${c.intro.h}</h2>
-    <div class="caps rv">
+<section class="intro scene" id="experience" aria-labelledby="intro-h">
+  ${img(c, 'messakti-sunset', c.intro.alt, { cls: 'panel-img', pos: '50% 52%' })}
+  <div class="scene-text">
+    <h2 id="intro-h">${c.intro.h}</h2>
+    <div class="caps">
       <p>${c.intro.cap1}</p>
       <p id="sun">${c.intro.live.fallback}</p>
     </div>
   </div>
-  <div class="pano">${img(c, 'messakti-sunset', c.intro.alt, { cls: 'ph', pos: '50% 52%' })}</div>
 </section>
 
 <section class="manifesto" aria-labelledby="man-h">
@@ -158,15 +156,12 @@ function page(c) {
 </section>
 
 <section class="story" id="${c.story.id}" aria-labelledby="story-h">
-  <div class="story-head">
-    <h2 id="story-h" class="rv">${c.story.h}</h2>
-    <p class="lead rv">${c.story.head}</p>
+  <div class="pil-intro">
+    <h2 id="story-h">${c.story.h}</h2>
+    <p class="lead">${c.story.head}</p>
   </div>
-  <div class="story-grid">
-    <nav class="rail" aria-label="${c.story.rail}"><ol>${rail}</ol></nav>
-    <div class="chaps">${chapters}
-      <p class="story-close rv"><span>${c.story.close1}</span> <span>${c.story.close2}</span></p>
-    </div>
+  <div class="panels">${chapters}
+    <div class="panel panel-close"><p class="story-close"><span>${c.story.close1}</span> <span>${c.story.close2}</span></p></div>
   </div>
 </section>
 
@@ -180,37 +175,45 @@ function page(c) {
 </section>
 
 <section class="harmony" id="${c.harmony.id}" aria-labelledby="harm-h">
-  <div class="harm-head">
-    <h2 id="harm-h" class="rv">${c.harmony.h}</h2>
-    <p class="lead rv">${c.harmony.head}</p>
-    <p class="second rv">${c.harmony.second}</p>
-  </div>
-  <div class="harm-grid">
-    <figure class="hf1 rv">${img(c, c.harmony.img1, c.harmony.alt1, { cls: 'ph', pos: '50% 40%' })}<figcaption>${c.harmony.cap1}</figcaption></figure>
-    <div class="harm-text">
-      <p class="rv">${c.harmony.p}</p>
-      <h3 class="rv">${c.harmony.listH}</h3>
-      <ul class="moments rv">${c.harmony.list.map(i => `<li>${i}</li>`).join('')}</ul>
-      <button class="btn listen" type="button" data-sound-open>${c.harmony.listen}</button>
-      <p class="note rv">${c.harmony.note}</p>
-    </div>
-    <figure class="hf2 rv">${img(c, c.harmony.img2, c.harmony.alt2, { cls: 'ph', pos: '50% 35%' })}<figcaption>${c.harmony.cap2}</figcaption></figure>
+  <div class="panels">
+    <article class="panel">
+      ${img(c, c.harmony.img1, c.harmony.alt1, { cls: 'panel-img', pos: '50% 40%' })}
+      <div class="panel-text">
+        <h2 id="harm-h">${c.harmony.h}</h2>
+        <p class="lead">${c.harmony.head}</p>
+        <p class="second">${c.harmony.second}</p>
+        <p>${c.harmony.p}</p>
+        <small class="cap">${c.harmony.cap1}</small>
+      </div>
+    </article>
+    <article class="panel">
+      ${img(c, c.harmony.img2, c.harmony.alt2, { cls: 'panel-img', pos: '50% 35%' })}
+      <div class="panel-text">
+        <h3>${c.harmony.listH}</h3>
+        <ul class="moments">${c.harmony.list.map(i => `<li>${i}</li>`).join('')}</ul>
+        <button class="btn listen" type="button" data-sound-open>${c.harmony.listen}</button>
+        <p class="note">${c.harmony.note}</p>
+        <small class="cap">${c.harmony.cap2}</small>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="together" id="${c.together.id}" aria-labelledby="tog-h">
-  <div class="split">
-    <div>
-      <h2 id="tog-h" class="rv">${c.together.h}</h2>
-    </div>
-    <div class="tog-text">
-      <p class="rv">${c.together.p}</p>
-      <ul class="words rv">${c.together.words.map(w => `<li>${w}</li>`).join('')}</ul>
-    </div>
-  </div>
-  <div class="tog-pics">
-    <figure class="rv">${img(c, c.together.img1, c.together.alt1, { cls: 'ph', pos: '50% 50%' })}<figcaption>${c.together.cap1}</figcaption></figure>
-    <figure class="rv">${img(c, c.together.img2, c.together.alt2, { cls: 'ph', pos: '50% 40%' })}<figcaption>${c.together.cap2}</figcaption></figure>
+  <div class="panels">
+    <article class="panel">
+      ${img(c, c.together.img1, c.together.alt1, { cls: 'panel-img', pos: '50% 50%' })}
+      <div class="panel-text">
+        <h2 id="tog-h">${c.together.h}</h2>
+        <p>${c.together.p}</p>
+        <ul class="words">${c.together.words.map(w => `<li>${w}</li>`).join('')}</ul>
+        <small class="cap">${c.together.cap1}</small>
+      </div>
+    </article>
+    <article class="panel">
+      ${img(c, c.together.img2, c.together.alt2, { cls: 'panel-img', pos: '50% 40%' })}
+      <div class="panel-text"><small class="cap">${c.together.cap2}</small></div>
+    </article>
   </div>
 </section>
 
@@ -345,8 +348,12 @@ function page(c) {
 </div>
 
 <script>window.IKARIA={lang:"${lang}",live:${JSON.stringify(c.intro.live)}}</script>
-<script src="${c.base}assets/main.js"></script>
-<script src="${c.base}assets/sound.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="${c.base}assets/main.js" defer></script>
+<script src="${c.base}assets/motion.js" defer></script>
+<script src="${c.base}assets/sound.js" defer></script>
 </body>
 </html>
 `;

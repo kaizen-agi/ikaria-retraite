@@ -23,6 +23,7 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="preloader" aria-hidden="true"><span>Ikaria</span></div>
 <a class="skip" href="#contenu">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -47,15 +48,15 @@
   </div>
 </section>
 
-<section class="intro" id="experience" aria-labelledby="intro-h">
-  <div class="intro-head">
-    <h2 id="intro-h" class="rv">The art of<br>living longer.</h2>
-    <div class="caps rv">
+<section class="intro scene" id="experience" aria-labelledby="intro-h">
+  <img class="panel-img" src="../assets/img/messakti-sunset.jpg" width="1920" height="1437" alt="Messakti beach on Ikaria at sunset, swimmers, straw parasols and the Aegean Sea" loading="lazy" decoding="async" style="object-position:50% 52%">
+  <div class="scene-text">
+    <h2 id="intro-h">The art of<br>living longer.</h2>
+    <div class="caps">
       <p>Messakti, on the north coast of Ikaria, at sunset.</p>
       <p id="sun">On Ikaria, the sun sets over the Aegean every evening.</p>
     </div>
   </div>
-  <div class="pano"><img class="ph" src="../assets/img/messakti-sunset.jpg" width="1920" height="1437" alt="Messakti beach on Ikaria at sunset, swimmers, straw parasols and the Aegean Sea" loading="lazy" decoding="async" style="object-position:50% 52%"></div>
 </section>
 
 <section class="manifesto" aria-labelledby="man-h">
@@ -78,65 +79,52 @@
 </section>
 
 <section class="story" id="histoire" aria-labelledby="story-h">
-  <div class="story-head">
-    <h2 id="story-h" class="rv">Ikaria, the story.</h2>
-    <p class="lead rv">One island. One heritage. Another way of living.</p>
+  <div class="pil-intro">
+    <h2 id="story-h">Ikaria, the story.</h2>
+    <p class="lead">One island. One heritage. Another way of living.</p>
   </div>
-  <div class="story-grid">
-    <nav class="rail" aria-label="The five chapters"><ol><li><a href="#chap-0" data-chap="0">The island</a></li><li><a href="#chap-1" data-chap="1">The legend of Icarus</a></li><li><a href="#chap-2" data-chap="2">The spirit of Apollo</a></li><li><a href="#chap-3" data-chap="3">The panigiria</a></li><li><a href="#chap-4" data-chap="4">Another rhythm of life</a></li></ol></nav>
-    <div class="chaps">
-      <article class="chap" id="chap-0" data-i="0">
-        <figure class="chap-fig rv">
-          <div class="chap-img" style="aspect-ratio:3/2"><img class="ph" src="../assets/img/karavostamo.jpg" width="1920" height="1280" alt="Village on Ikaria, white houses with blue shutters at the foot of the mountain" loading="lazy" decoding="async" style="object-position:60% 50%"></div>
-          <figcaption>Karavostamo, south coast of Ikaria.</figcaption>
-        </figure>
-        <div class="chap-text">
-          <h3 class="rv">The island</h3>
-          <p class="rv"><strong class="lbl">Geography.</strong> Ikaria stretches across the eastern Aegean, south-west of Samos. A mountain range, the Atheras, rises above rocky coasts, coves and villages clinging to the hills. Paths, olive trees, stone houses: a landscape made to be walked.</p>
-        </div>
-      </article>
-      <article class="chap" id="chap-1" data-i="1">
-        <figure class="chap-fig rv">
-          <div class="chap-img" style="aspect-ratio:3/2"><img class="ph" src="../assets/img/icarus-statue.jpg" width="1920" height="1357" alt="Metal statue of Icarus with outstretched wings on the harbour breakwater of Agios Kirykos at dusk" loading="lazy" decoding="async" style="object-position:35% 40%"></div>
-          <figcaption>Statue of Icarus (Nikos Ikaris, 1980), Agios Kirykos harbour.</figcaption>
-        </figure>
-        <div class="chap-text">
-          <h3 class="rv">The legend of Icarus</h3>
-          <p class="rv"><strong class="lbl">Mythology.</strong> In Greek mythology, Icarus escapes the Cretan labyrinth on wings of feathers and wax made by his father, Daedalus. He flies too close to the sun, the wax melts and he falls into the sea. Tradition links the tale to the island’s name. It is a legend, not a historical fact. We read it as an image of balance and measure: not too high, not too close to the waves.</p>
-        </div>
-      </article>
-      <article class="chap" id="chap-2" data-i="2">
-        <figure class="chap-fig rv">
-          <div class="chap-img" style="aspect-ratio:3/2"><img class="ph" src="../assets/img/apollo-kitharoidos.jpg" width="1704" height="2272" alt="Marble statue of Apollo holding a lyre, Berlin museum" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-          <figcaption>Apollo with a lyre, a statue kept in Berlin. This work does not come from Ikaria.</figcaption>
-        </figure>
-        <div class="chap-text">
-          <h3 class="rv">The spirit of Apollo</h3>
-          <p class="rv"><strong class="lbl">Mythology.</strong> In Greek mythology, Apollo is associated with music, poetry, light, the arts, harmony and healing. The Muses, figures of artistic inspiration, accompany him. We take these figures as a cultural inspiration for the identity of the stay. We do not claim that Ikaria was a major centre of Apollo worship, and mythology proves no therapeutic benefit.</p>
-        </div>
-      </article>
-      <article class="chap" id="chap-3" data-i="3">
-        <figure class="chap-fig rv">
-          <div class="chap-img" style="aspect-ratio:3/2"><img class="ph" src="../assets/img/kampos.jpg" width="1920" height="1280" alt="Long festive table lit at night in front of a white stone chapel at Kampos, Ikaria" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-          <figcaption>Shared meal in front of a chapel, Kampos.</figcaption>
-        </figure>
-        <div class="chap-text">
-          <h3 class="rv">The panigiria</h3>
-          <p class="rv"><strong class="lbl">Living culture.</strong> Panigiria are the island’s traditional feasts, often tied to a patron saint: local music, dances, shared meals, meetings between generations. They are part of Ikaria’s social identity and pass on songs, gestures and stories. We promise attendance at a specific festival only once dates, places and access are confirmed.</p>
-        </div>
-      </article>
-      <article class="chap" id="chap-4" data-i="4">
-        <figure class="chap-fig rv">
-          <div class="chap-img" style="aspect-ratio:3/2"><img class="ph" src="../assets/img/olive-trees.jpg" width="1920" height="1440" alt="Three olive trees in a green meadow, mountains in the mist" loading="lazy" decoding="async" style="object-position:55% 60%"></div>
-          <figcaption>Olive trees in the Greek countryside.</figcaption>
-        </figure>
-        <div class="chap-text">
-          <h3 class="rv">Another rhythm of life</h3>
-          <p class="rv"><strong class="lbl">Longevity.</strong> Landscapes, table, walking, community: the island offers a daily life where some habits come naturally. Ikaria is associated with the Blue Zones concept, born from observations of regions where people live long. This work is observational: it describes correlations and does not prove that any single habit extends life. We take it as an invitation to curiosity, never as a promise.</p>
-        </div>
-      </article>
-      <p class="story-close rv"><span>It is not only about discovering an island.</span> <span>It is about discovering what it can teach us.</span></p>
-    </div>
+  <div class="panels">
+    <article class="panel" id="chap-0">
+      <img class="panel-img" src="../assets/img/karavostamo.jpg" width="1920" height="1280" alt="Village on Ikaria, white houses with blue shutters at the foot of the mountain" loading="lazy" decoding="async" style="object-position:60% 50%">
+      <div class="panel-text">
+        <h3>The island</h3>
+        <p><strong class="lbl">Geography.</strong> Ikaria stretches across the eastern Aegean, south-west of Samos. A mountain range, the Atheras, rises above rocky coasts, coves and villages clinging to the hills. Paths, olive trees, stone houses: a landscape made to be walked.</p>
+        <small class="cap">Karavostamo, south coast of Ikaria.</small>
+      </div>
+    </article>
+    <article class="panel" id="chap-1">
+      <img class="panel-img" src="../assets/img/icarus-statue.jpg" width="1920" height="1357" alt="Metal statue of Icarus with outstretched wings on the harbour breakwater of Agios Kirykos at dusk" loading="lazy" decoding="async" style="object-position:35% 40%">
+      <div class="panel-text">
+        <h3>The legend of Icarus</h3>
+        <p><strong class="lbl">Mythology.</strong> In Greek mythology, Icarus escapes the Cretan labyrinth on wings of feathers and wax made by his father, Daedalus. He flies too close to the sun, the wax melts and he falls into the sea. Tradition links the tale to the island’s name. It is a legend, not a historical fact. We read it as an image of balance and measure: not too high, not too close to the waves.</p>
+        <small class="cap">Statue of Icarus (Nikos Ikaris, 1980), Agios Kirykos harbour.</small>
+      </div>
+    </article>
+    <article class="panel" id="chap-2">
+      <img class="panel-img" src="../assets/img/apollo-kitharoidos.jpg" width="1704" height="2272" alt="Marble statue of Apollo holding a lyre, Berlin museum" loading="lazy" decoding="async" style="object-position:50% 30%">
+      <div class="panel-text">
+        <h3>The spirit of Apollo</h3>
+        <p><strong class="lbl">Mythology.</strong> In Greek mythology, Apollo is associated with music, poetry, light, the arts, harmony and healing. The Muses, figures of artistic inspiration, accompany him. We take these figures as a cultural inspiration for the identity of the stay. We do not claim that Ikaria was a major centre of Apollo worship, and mythology proves no therapeutic benefit.</p>
+        <small class="cap">Apollo with a lyre, a statue kept in Berlin. This work does not come from Ikaria.</small>
+      </div>
+    </article>
+    <article class="panel" id="chap-3">
+      <img class="panel-img" src="../assets/img/kampos.jpg" width="1920" height="1280" alt="Long festive table lit at night in front of a white stone chapel at Kampos, Ikaria" loading="lazy" decoding="async" style="object-position:50% 50%">
+      <div class="panel-text">
+        <h3>The panigiria</h3>
+        <p><strong class="lbl">Living culture.</strong> Panigiria are the island’s traditional feasts, often tied to a patron saint: local music, dances, shared meals, meetings between generations. They are part of Ikaria’s social identity and pass on songs, gestures and stories. We promise attendance at a specific festival only once dates, places and access are confirmed.</p>
+        <small class="cap">Shared meal in front of a chapel, Kampos.</small>
+      </div>
+    </article>
+    <article class="panel" id="chap-4">
+      <img class="panel-img" src="../assets/img/olive-trees.jpg" width="1920" height="1440" alt="Three olive trees in a green meadow, mountains in the mist" loading="lazy" decoding="async" style="object-position:55% 60%">
+      <div class="panel-text">
+        <h3>Another rhythm of life</h3>
+        <p><strong class="lbl">Longevity.</strong> Landscapes, table, walking, community: the island offers a daily life where some habits come naturally. Ikaria is associated with the Blue Zones concept, born from observations of regions where people live long. This work is observational: it describes correlations and does not prove that any single habit extends life. We take it as an invitation to curiosity, never as a promise.</p>
+        <small class="cap">Olive trees in the Greek countryside.</small>
+      </div>
+    </article>
+    <div class="panel panel-close"><p class="story-close"><span>It is not only about discovering an island.</span> <span>It is about discovering what it can teach us.</span></p></div>
   </div>
 </section>
 
@@ -178,37 +166,45 @@
 </section>
 
 <section class="harmony" id="harmonie" aria-labelledby="harm-h">
-  <div class="harm-head">
-    <h2 id="harm-h" class="rv">Harmony.</h2>
-    <p class="lead rv">The body. The mind. The music. The nature.</p>
-    <p class="second rv">Finding another rhythm.</p>
-  </div>
-  <div class="harm-grid">
-    <figure class="hf1 rv"><img class="ph" src="../assets/img/karas-ensemble.jpg" width="1280" height="978" alt="Old photograph of a traditional Greek music ensemble: oud, violin, clarinet and qanun" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption>Traditional Greek music ensemble, 1950s (archive). Not artists of the stay.</figcaption></figure>
-    <div class="harm-text">
-      <p class="rv">Music here is an artistic, emotional and social experience, just like walking or the table. The moments below are envisaged and will be confirmed with the organiser. No musician or concert is announced at this stage.</p>
-      <h3 class="rv">Envisaged moments, subject to confirmation</h3>
-      <ul class="moments rv"><li>Acoustic music sessions</li><li>Live performances</li><li>Outdoor listening</li><li>Guided relaxation with music</li><li>Discovering traditional Greek music</li><li>Local dance</li><li>Sunset musical gatherings</li><li>Shared moments of silence</li><li>Nature soundscapes</li><li>Rhythmic movement</li><li>Creative expression</li></ul>
-      <button class="btn listen" type="button" data-sound-open>Listen to Ikaria</button>
-      <p class="note rv">We do not claim that sound frequencies extend life, reverse biological ageing or treat any condition.</p>
-    </div>
-    <figure class="hf2 rv"><img class="ph" src="../assets/img/bouzouki-athens.jpg" width="1920" height="1280" alt="Musician playing the bouzouki seated on a low wall under olive trees in Athens" loading="lazy" decoding="async" style="object-position:50% 35%"><figcaption>Bouzouki player in Athens. Not an artist of the stay.</figcaption></figure>
+  <div class="panels">
+    <article class="panel">
+      <img class="panel-img" src="../assets/img/karas-ensemble.jpg" width="1280" height="978" alt="Old photograph of a traditional Greek music ensemble: oud, violin, clarinet and qanun" loading="lazy" decoding="async" style="object-position:50% 40%">
+      <div class="panel-text">
+        <h2 id="harm-h">Harmony.</h2>
+        <p class="lead">The body. The mind. The music. The nature.</p>
+        <p class="second">Finding another rhythm.</p>
+        <p>Music here is an artistic, emotional and social experience, just like walking or the table. The moments below are envisaged and will be confirmed with the organiser. No musician or concert is announced at this stage.</p>
+        <small class="cap">Traditional Greek music ensemble, 1950s (archive). Not artists of the stay.</small>
+      </div>
+    </article>
+    <article class="panel">
+      <img class="panel-img" src="../assets/img/bouzouki-athens.jpg" width="1920" height="1280" alt="Musician playing the bouzouki seated on a low wall under olive trees in Athens" loading="lazy" decoding="async" style="object-position:50% 35%">
+      <div class="panel-text">
+        <h3>Envisaged moments, subject to confirmation</h3>
+        <ul class="moments"><li>Acoustic music sessions</li><li>Live performances</li><li>Outdoor listening</li><li>Guided relaxation with music</li><li>Discovering traditional Greek music</li><li>Local dance</li><li>Sunset musical gatherings</li><li>Shared moments of silence</li><li>Nature soundscapes</li><li>Rhythmic movement</li><li>Creative expression</li></ul>
+        <button class="btn listen" type="button" data-sound-open>Listen to Ikaria</button>
+        <p class="note">We do not claim that sound frequencies extend life, reverse biological ageing or treat any condition.</p>
+        <small class="cap">Bouzouki player in Athens. Not an artist of the stay.</small>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="together" id="ensemble" aria-labelledby="tog-h">
-  <div class="split">
-    <div>
-      <h2 id="tog-h" class="rv">The art of living together.</h2>
-    </div>
-    <div class="tog-text">
-      <p class="rv">Music, dance, Mediterranean food, conversation, community, celebration, nature: on Ikaria it all holds together. With their agreement, we will introduce local musicians, cooks and artisans. Residents are not an attraction: an exchange is an exchange.</p>
-      <ul class="words rv"><li>Music</li><li>Dance</li><li>Food</li><li>Conversation</li><li>Community</li><li>Celebration</li><li>Nature</li></ul>
-    </div>
-  </div>
-  <div class="tog-pics">
-    <figure class="rv"><img class="ph" src="../assets/img/summer-revelry.jpg" width="1920" height="1082" alt="Crowd dancing in a circle under the trees at a village festival on Ikaria" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Village festival on Ikaria.</figcaption></figure>
-    <figure class="rv"><img class="ph" src="../assets/img/lagkada-festival.jpg" width="1920" height="1082" alt="Residents and visitors dancing close together at the Lagkada festival, Ikaria" loading="lazy" decoding="async" style="object-position:50% 40%"><figcaption>Lagkada festival, Ikaria.</figcaption></figure>
+  <div class="panels">
+    <article class="panel">
+      <img class="panel-img" src="../assets/img/summer-revelry.jpg" width="1920" height="1082" alt="Crowd dancing in a circle under the trees at a village festival on Ikaria" loading="lazy" decoding="async" style="object-position:50% 50%">
+      <div class="panel-text">
+        <h2 id="tog-h">The art of living together.</h2>
+        <p>Music, dance, Mediterranean food, conversation, community, celebration, nature: on Ikaria it all holds together. With their agreement, we will introduce local musicians, cooks and artisans. Residents are not an attraction: an exchange is an exchange.</p>
+        <ul class="words"><li>Music</li><li>Dance</li><li>Food</li><li>Conversation</li><li>Community</li><li>Celebration</li><li>Nature</li></ul>
+        <small class="cap">Village festival on Ikaria.</small>
+      </div>
+    </article>
+    <article class="panel">
+      <img class="panel-img" src="../assets/img/lagkada-festival.jpg" width="1920" height="1082" alt="Residents and visitors dancing close together at the Lagkada festival, Ikaria" loading="lazy" decoding="async" style="object-position:50% 40%">
+      <div class="panel-text"><small class="cap">Lagkada festival, Ikaria.</small></div>
+    </article>
   </div>
 </section>
 
@@ -397,7 +393,11 @@
 </div>
 
 <script>window.IKARIA={lang:"en",live:{"now":"On Ikaria it is <b>{t}</b>.","set":"Sunset in <b>{d}</b>.","rise":"Sunrise in <b>{d}</b>.","fallback":"On Ikaria, the sun sets over the Aegean every evening.","h":"h","min":"min"}}</script>
-<script src="../assets/main.js"></script>
-<script src="../assets/sound.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="../assets/main.js" defer></script>
+<script src="../assets/motion.js" defer></script>
+<script src="../assets/sound.js" defer></script>
 </body>
 </html>
