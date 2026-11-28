@@ -1,4 +1,4 @@
-# IKARIA, Immersion en Zone Bleue
+﻿# IKARIA, Immersion en Zone Bleue
 
 Site statique (HTML/CSS/JS) hébergé sur GitHub Pages.
 
