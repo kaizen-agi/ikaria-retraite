@@ -119,7 +119,7 @@ h2{font-weight:600;font-size:clamp(2.75rem,1.8rem + 3.6vw,5rem);line-height:1;le
 .ticket::after{right:-11px}
 .ticket-top{display:flex;justify-content:space-between;font:600 1.375rem/1 var(--serif);padding-bottom:18px;border-bottom:2px dashed color-mix(in srgb,var(--night) 25%,transparent);margin-bottom:6px}
 .ticket label{display:grid;gap:6px;font-weight:600;font-size:.9375rem}
-.ticket input,.ticket textarea{font:400 1rem var(--font);color:var(--night);background:var(--paper,#fff);background:color-mix(in srgb,var(--cream) 40%,#fff);border:1.5px solid color-mix(in srgb,var(--night) 18%,transparent);border-radius:12px;padding:.8rem .9rem}
+.ticket input,.ticket textarea{font:400 1rem var(--font);color:var(--night);background:color-mix(in srgb,var(--cream) 55%,var(--sky));background:color-mix(in srgb,var(--cream) 80%,transparent);border:1.5px solid color-mix(in srgb,var(--night) 18%,transparent);border-radius:12px;padding:.8rem .9rem}
 .ticket input:focus,.ticket textarea:focus{outline:0;border-color:var(--night)}
 .ticket input[readonly]{background:transparent;border-style:dashed}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
