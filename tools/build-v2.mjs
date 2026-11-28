@@ -292,7 +292,7 @@ function page3(t0, main = false) {
 </section>`;
   let h = page(t);
   h = h.replace(/<section class="hero" id="top">[\s\S]*?<\/section>/, hero);
-  h = h.replace('</head>', `<meta name="robots" content="noindex">\n<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="${B}assets/v3-hero.css">\n</head>`);
+  h = h.replace('</head>', `${main ? '' : '<meta name="robots" content="noindex">\n'}<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Outfit:wght@300;400&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="${B}assets/v3-hero.css">\n</head>`);
   h = h.replace('<header class="bar" id="bar">', '<header class="bar late" id="bar">');
   h = h.replace(`<script src="${B}assets/v2.js" defer></script>`, `<script src="${B}assets/v2.js" defer></script>\n<script src="${B}assets/v3-hero.js" defer></script>`);
   h = h.replace(/<link rel="preload" as="image"[^>]*>\n/, '');
